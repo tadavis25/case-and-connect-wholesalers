@@ -164,9 +164,13 @@ Home | Case & Connect Wholesalers
                     <p class="small mb-0">
                         Stock: {{ product.stock }}
                     </p>
-                    <button type="button" class="btn btn-primary mt-3">
-                        Add to Order
-                    </button>
+                    <form method="POST" action="{% url 'add_to_bag' product.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="10">
+                        <button type="submit" class="btn btn-primary mt-3" {% if product.stock < 10 %}disabled{% endif%}>
+                            Add to Order (10)
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
