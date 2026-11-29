@@ -4,7 +4,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from .models import Order
-
+from .utils import confirm_order_payment
 
 
 @csrf_exempt
@@ -25,17 +25,18 @@ def stripe_webhook(request):
     if event['type'] == 'payment_intent.succeeded':
         payment_intent = event['data']['object']
 
-        print('Webhook PaymentIntent ID:', payment_intent['id'])
-
         order = Order.objects.filter(
          stripe_payment_intent_id=payment_intent['id']
          ).first()
 
-        print('Webhook found order:', order.id if order else None)
-
         if order and not order.payment_status:
-            order.payment_status = True
-            order.save(update_fields=['payment_status'])
-            print('Order payment confirmed')
+            try:
+                confirm_order_payment(order.id)
+            except ValueError:
+                return HttpResponse(
+                    "Payment received, but stock is unavailable. "
+                    "Please contact customer support. Do not pay again.",
+                    status=409
+                )
 
     return HttpResponse(status=200)

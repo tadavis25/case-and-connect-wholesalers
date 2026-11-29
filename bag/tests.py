@@ -11,27 +11,27 @@ class BagTests(TestCase):
             name='Test Phone Case',
             description='A phone case for testing',
             price=5.99,
-            stock=10
+            stock=50
         )
 
     def test_update_bag_quantity(self):
         session = self.client.session
-        session['bag'] = {str(self.product.id): 1}
+        session['bag'] = {str(self.product.id): 10}
         session.save()
 
         response = self.client.post(
             reverse('update_bag', args=[self.product.id]),
-            {'quantity': 3}
+            {'quantity': 20}
         )
 
         self.assertEqual(response.status_code, 302)
 
         bag = self.client.session['bag']
-        self.assertEqual(bag[str(self.product.id)], 3)
+        self.assertEqual(bag[str(self.product.id)], 20)
 
     def test_update_bag_rejects_zero(self):
         session = self.client.session
-        session['bag'] = {str(self.product.id): 2}
+        session['bag'] = {str(self.product.id): 10}
         session.save()
 
         self.client.post(
@@ -40,20 +40,20 @@ class BagTests(TestCase):
         )
 
         bag = self.client.session['bag']
-        self.assertEqual(bag[str(self.product.id)], 2)
+        self.assertEqual(bag[str(self.product.id)], 10)
 
     def test_update_bag_rejects_overstock(self):
         session = self.client.session
-        session['bag'] = {str(self.product.id): 2}
+        session['bag'] = {str(self.product.id): 10}
         session.save()
 
         self.client.post(
             reverse('update_bag', args=[self.product.id]),
-            {'quantity': 11}
+            {'quantity': 51}
         )
 
         bag = self.client.session['bag']
-        self.assertEqual(bag[str(self.product.id)], 2)
+        self.assertEqual(bag[str(self.product.id)], 10)
 
     def test_add_product_to_bag(self):
         response = self.client.post(
@@ -63,11 +63,11 @@ class BagTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
         bag = self.client.session['bag']
-        self.assertEqual(bag[str(self.product.id)], 1)
+        self.assertEqual(bag[str(self.product.id)], 10)
 
     def test_remove_product_from_bag(self):
         session = self.client.session
-        session['bag'] = {str(self.product.id): 2}
+        session['bag'] = {str(self.product.id): 10}
         session.save()
 
         response = self.client.post(
@@ -81,15 +81,13 @@ class BagTests(TestCase):
 
     def test_shopping_bag_total(self):
         session = self.client.session
-        session['bag'] = {str(self.product.id): 3}
+        session['bag'] = {str(self.product.id): 10}
         session.save()
 
         response = self.client.get(reverse('view_bag'))
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.context['total'], Decimal('17.97'))
+        self.assertEqual(response.context['total'], Decimal('59.90'))
 
         bag_items = response.context['bag_items']
-        self.assertEqual(bag_items[0]['subtotal'], Decimal('17.97'))
-
-        
+        self.assertEqual(bag_items[0]['subtotal'], Decimal('59.90'))

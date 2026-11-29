@@ -1,4 +1,6 @@
 from decimal import Decimal
+from django.http import HttpResponse
+from django.http import HttpResponse
 import stripe
 from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
@@ -6,6 +8,7 @@ from products.models import Product
 from .forms import OrderForm
 from .models import Order, OrderLineItem
 from home.models import CustomerProfile
+from .utils import confirm_order_payment
 
 
 def checkout(request):
@@ -46,17 +49,17 @@ def checkout(request):
     for product_id, quantity in bag.items():
         product = get_object_or_404(Product, pk=product_id)
 
-    if not isinstance(quantity, int) or not 10 <= quantity <= product.stock:
-        return redirect('view_bag')
+        if not isinstance(quantity, int) or not 10 <= quantity <= product.stock:
+            return redirect('view_bag')
 
-    subtotal = product.price * quantity
-    total += subtotal
+        subtotal = product.price * quantity
+        total += subtotal
 
-    bag_items.append({
-            'product': product,
-            'quantity': quantity,
-            'subtotal': subtotal,
-        })
+        bag_items.append({
+                'product': product,
+                'quantity': quantity,
+                'subtotal': subtotal,
+            })
 
     amount = int(total * 100)
     print("Checkout total:", total)
@@ -155,13 +158,26 @@ def checkout_success(request):
             intent = stripe.PaymentIntent.retrieve(payment_intent_id)
         except stripe.error.StripeError:
             intent = None
+
         order = Order.objects.filter(
             stripe_payment_intent_id=payment_intent_id,
-        ).first()      
+        ).first()
+
         if order and intent and intent.status == 'succeeded':
-            if intent.currency == 'gbp' and intent.amount == int(order.order_total * 100):
-                order.payment_status = True
-                order.save(update_fields=['payment_status'])
+            if (
+                intent.currency == 'gbp'
+                and intent.amount == int(order.order_total * 100)
+            ):
+                try:
+                    confirm_order_payment(order.id)
+                except ValueError:
+                    return HttpResponse(
+                        "Payment received, but stock is unavailable. "
+                        "Please contact customer support. Do not pay again.",
+                        status=409
+                    )
+
+                order.refresh_from_db()
 
         if order and order.payment_status:
             payment_confirmed = True

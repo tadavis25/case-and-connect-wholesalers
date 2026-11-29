@@ -26,6 +26,7 @@ class Order(models.Model):
     )
 
     payment_status = models.BooleanField(default=False)
+    stock_issue = models.BooleanField(default=False)
 
     stripe_payment_intent_id = models.CharField(
         max_length=255,
