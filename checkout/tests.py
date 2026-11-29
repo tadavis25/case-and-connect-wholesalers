@@ -31,7 +31,8 @@ class CheckoutTests(TestCase):
         from .forms import OrderForm
 
         form_data = {
-            'full_name': 'Test Customer',
+            'full_name': 'Test',
+            'last_name': 'Customer',
             'email': '',
             'phone_number': '07123456789',
             'address_line_1': '10 Test Street',
@@ -70,12 +71,12 @@ class CheckoutTests(TestCase):
         line_item = OrderLineItem(
             order=order,
             product=product,
-            quantity=3,
+            quantity=10,
         )
 
         line_item.save()
 
         self.assertEqual(
             line_item.lineitem_total,
-            Decimal('17.97')
+            Decimal('59.90')
         )

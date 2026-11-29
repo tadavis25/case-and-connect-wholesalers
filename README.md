@@ -411,6 +411,8 @@ Automated testing was carried out using Django's built-in `TestCase` framework t
 
 The tests are located in `bag/tests.py`.
 
+Following the introduction of the minimum wholesale order quantity of 10 units per product, the shopping bag automated tests were updated to reflect the new quantity requirements. All six shopping bag tests passed successfully after these changes.
+
 To run the tests, the following command was used:
 
 ```bash
@@ -421,12 +423,12 @@ python manage.py test bag
 
 | Test | Expected Result | Actual Result | Status |
 |---|---|---|---|
-| Update product quantity | Quantity updates from 1 to 3 | Quantity successfully updated | Pass |
-| Reject zero quantity | Original quantity remains unchanged | Quantity remained at 2 | Pass |
-| Reject quantity exceeding stock | Quantity of 11 rejected when stock is 10 | Original quantity remained at 2 | Pass |
-| Add product to bag | Product added with quantity of 1 | Product successfully added | Pass |
+| Update product quantity | Quantity updates from 10 to 20 | Quantity successfully updated to 20 | Pass |
+| Reject zero quantity | Original quantity remains unchanged | Quantity remained at 10 | Pass |
+| Reject quantity exceeding stock | Quantity of 51 rejected when stock is 50 | Quantity remained at 10 | Pass |
+| Add product to bag | Product added with minimum quantity of 10 | Product successfully added with quantity of 10 | Pass |
 | Remove product from bag | Product removed from session | Product successfully removed | Pass |
-| Calculate shopping bag total | Three products at £5.99 produce £17.97 | Subtotal and total both £17.97 | Pass |
+| Calculate shopping bag total | 10 units at £5.99 produce £59.90 | Subtotal and total both £59.90 | Pass |
 
 **Test Results:** All six automated tests passed successfully.
 
@@ -449,7 +451,7 @@ python manage.py test checkout
 | Checkout page loads | Page returns HTTP 200 | Page loaded successfully | Pass |
 | Valid checkout form | Form accepts valid customer details | Form validated successfully | Pass |
 | Missing email address | Form rejects missing required email | Validation error detected | Pass |
-| Order line item total | Three products at £5.99 total £17.97 | Correct total of £17.97 calculated | Pass |
+| Order line item total | 10 units at £5.99 total £59.90 | Correct total of £59.90 calculated | Pass |
 
 **Test Results:** All 4 checkout automated tests passed successfully. All 10 automated tests across the project passed.
 
