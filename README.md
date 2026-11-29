@@ -72,6 +72,7 @@ https://github.com/tadavis25/case-and-connect-wholesalers
    - [Shopping Bag Automated Tests](#shopping-bag-automated-tests)
    - [Checkout Automated Tests](#checkout-automated-tests)
    - [Stripe Payment Testing](#stripe-payment-testing)
+   - [Stock Management Testing](#stock-management-testing)
    - [Checkout Bag Changes Testing](#checkout-bag-changes-testing)
    - [My Account Manual Testing](#my-account-manual-testing)
    - [Live Website Testing](#live-website-testing)
@@ -645,6 +646,18 @@ Stripe was integrated into the checkout system to allow customers to make secure
 
 **Test Results:** All 9 manual Stripe payment tests passed successfully in the local development environment.
 
+### Stock Management Testing
+
+Additional manual testing was carried out in both the local development environment and the deployed Heroku application to verify that stock quantities were updated correctly following successful payments.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Local stock reduction | Stock decreases by the purchased quantity | Stock reduced correctly by 10 units following successful payments | Pass |
+| Live stock reduction | Stock decreases from 100 to 90 after purchasing 10 units | Stock successfully reduced to 90 | Pass |
+| Refresh order confirmation | Stock is not deducted again | Stock remained at 90 | Pass |
+
+**Test Results:** All three stock management tests passed successfully.
+
 ### Checkout Bag Changes Testing
 
 Additional manual testing was carried out to verify that changes to the shopping bag were reflected in the final order.
@@ -672,7 +685,13 @@ Manual testing was carried out to verify that customers could view their account
 
 **Stripe Webhooks**
 
-A Stripe webhook was implemented to receive payment confirmation events. When a `payment_intent.succeeded` event is received and verified, the corresponding order is updated to show that payment was successful. The local webhook listner still needs verification.
+A Stripe webhook was implemented to receive payment confirmation events. When a `payment_intent.succeeded` event is received and verified, the corresponding order is processed and stock levels are updated if the payment has not already been processed.
+
+During testing, an issue was identified where the Stripe CLI was connected to a different sandbox account. This was resolved by using the correct sandbox API key and updating the local webhook signing secret.
+
+An indentation error in the webhook handler was also identified and corrected.
+
+Testing on the deployed Heroku website confirmed that stock reduced from 100 to 90 following a successful test purchase of 10 units. A subsequent check confirmed that stock remained at 90.
 
 **Duplicate Order Prevention**
 
@@ -686,7 +705,7 @@ Stripe API keys and the webhook signing secret are accessed through environment 
 
 **Further Testing Required**
 
-Additional testing is needed for interrupted payments, changes to the shopping bag during checkout, and the deployed Heroku environment.
+Further testing could include interrupted payments and simultaneous purchases by multiple customers to verify stock availability and payment handling under concurrent usage.
 
 ## Technologies Used
 ### Stripe 
