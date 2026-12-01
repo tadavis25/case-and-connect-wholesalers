@@ -3,78 +3,79 @@
 {% block content %}
 <div class="my-account-page">
     <div class="container py-5">
-    <p class="text-uppercase small fw-semibold mb-2">
-        Trade Account
-    </p>
+        <p class="text-uppercase small fw-semibold mb-2">
+            Trade Account
+        </p>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="display-4 fw-bold mb-0">My Account</h1>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-4 fw-bold mb-0">My Account</h1>
 
-        <a href="{% url 'account_logout' %}" class="text-decoration-underline text-dark">
-            Logout
-        </a>
-    </div>
-
-    <div class="row g-4">
-        <div class="col-md-8">
-            <div class="card p-4">
-                <h2 class="h5 mb-4">Recent Orders</h2>
-
-                {% for order in orders %}
-                <p>
-                    Order #{{ order.id }} -
-                    £{{ order.order_total }} -
-                    {{ order.date|date:"d M Y" }}
-                </p>
-                <ul>
-                    {% for item in order.lineitems.all %}
-                    <li>
-                        {{ item.product.name }} -
-                        Quantity: {{ item.quantity }} -
-                        £{{ item.lineitem_total }}
-                    </li>
-                    {% endfor %}
-                </ul>
-                {% if not forloop.last %}
-                <hr class="my-3">
-                {% endif %}
-                {% empty %}
-                <p class="text-muted mb-4">
-                    You have no recent orders.
-                </p>
-
-                <a href="/products/" class="btn btn-dark d-inline-block align-self-start">
-                    Start Shopping
-                </a>
-                {% endfor %}
-            </div>
+            <a href="{% url 'account_logout' %}" class="text-decoration-underline text-dark">
+                Logout
+            </a>
         </div>
 
-        <div class="col-md-4">
-            <div class="card p-4">
-                <h2 class="h5 mb-4">Account Details</h2>
-                <p><strong>Business:</strong> {{ user.username }}</p>
-                <p><strong>Email:</strong> {{ user.email }}</p>
-                <p class="mb-1"><strong>Delivery Address:</strong></p>
-                {% if profile.address_line_1 %}
-                <p class="text-muted">
-                    {{ profile.address_line_1 }}<br>
-                    {% if profile.address_line_2 %}
-                    {{ profile.address_line_2 }}<br>
-                    {% endif %}
-                    {{ profile.town_or_city }}<br>
-                    {{ profile.postcode }}<br>
-                    {{ profile.country }}
-                </p>
-                {% else %}
-                <p class="text-muted">No saved delivery address.</p>
-                {% endif %}
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <h2 class="h5 mb-4">Recent Orders</h2>
 
-                <a href="{% url 'edit_details' %}" class="text-decoration-underline">
-                    Edit Details
-                </a>
+                    {% for order in orders %}
+                    <p>
+                        Order #{{ order.id }} -
+                        £{{ order.order_total }} -
+                        {{ order.date|date:"d M Y" }}
+                    </p>
+                    <ul>
+                        {% for item in order.lineitems.all %}
+                        <li>
+                            {{ item.product.name }} -
+                            Quantity: {{ item.quantity }} -
+                            £{{ item.lineitem_total }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% if not forloop.last %}
+                    <hr class="my-3">
+                    {% endif %}
+                    {% empty %}
+                    <p class="text-muted mb-4">
+                        You have no recent orders.
+                    </p>
+
+                    <a href="/products/" class="btn btn-dark d-inline-block align-self-start">
+                        Start Shopping
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4">
+                    <h2 class="h5 mb-4">Account Details</h2>
+                    <p><strong>Business:</strong> {{ user.username }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p class="mb-1"><strong>Delivery Address:</strong></p>
+                    {% if profile.address_line_1 %}
+                    <p class="text-muted">
+                        {{ profile.address_line_1 }}<br>
+                        {% if profile.address_line_2 %}
+                        {{ profile.address_line_2 }}<br>
+                        {% endif %}
+                        {{ profile.town_or_city }}<br>
+                        {{ profile.postcode }}<br>
+                        {{ profile.country }}
+                    </p>
+                    {% else %}
+                    <p class="text-muted">No saved delivery address.</p>
+                    {% endif %}
+
+                    <a href="{% url 'edit_details' %}" class="text-decoration-underline">
+                        Edit Details
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </div>
-    {% endblock %}
+{% endblock %}

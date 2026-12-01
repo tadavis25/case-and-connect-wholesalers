@@ -22,6 +22,7 @@ https://github.com/tadavis25/case-and-connect-wholesalers
 
 3. ## [Design](#design)
    - [Colour Scheme](#colour-scheme)
+   - [Colour Contrast Testing](#colour-contrast-testing)
    - [Typography](#typography)
    - [Images](#images)
    - [Wireframes](#wireframes)
@@ -63,21 +64,22 @@ https://github.com/tadavis25/case-and-connect-wholesalers
    - [JavaScript Validation](#javascript-validation)
    - [Python Validation](#python-validation)
    - [Lighthouse Testing](#lighthouse-testing)
-   - [Mobile Lighthouse Testing](#mobile-lighthouse-testing)
-   - [Desktop Lighthouse Testing](#desktop-lighthouse-testing)
-   - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes)
+     - [Mobile Lighthouse Testing](#mobile-lighthouse-testing)
+     - [Desktop Lighthouse Testing](#desktop-lighthouse-testing)
+     - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes)
+   - [WAVE Accessibilty Testing](#wave-accessibility-testing)  
    - [Manual Testing](#manual-testing)
-   - [Shopping Bag Functionality Testing](#shopping-bag-functionality-testing)
+     - [Shopping Bag Functionality Testing](#shopping-bag-functionality-testing)
+     - [Stripe Payment Testing](#stripe-payment-testing)
+     - [Stock Management Testing](#stock-management-testing)
+     - [Checkout Bag Changes Testing](#checkout-bag-changes-testing)
+     - [My Account Manual Testing](#my-account-manual-testing)
    - [Automated Testing](#automated-testing)
-   - [Shopping Bag Automated Tests](#shopping-bag-automated-tests)
-   - [Checkout Automated Tests](#checkout-automated-tests)
-   - [Stripe Payment Testing](#stripe-payment-testing)
-   - [Stock Management Testing](#stock-management-testing)
-   - [Checkout Bag Changes Testing](#checkout-bag-changes-testing)
-   - [My Account Manual Testing](#my-account-manual-testing)
+     - [Shopping Bag Automated Tests](#shopping-bag-automated-tests)
+     - [Checkout Automated Tests](#checkout-automated-tests)
    - [Live Website Testing](#live-website-testing)
-   - [Live Product and Image Testing](#live-product-and-image-testing)
-   - [Live Checkout and Order Testing](#live-checkout-and-order-testing)
+     - [Live Product and Image Testing](#live-product-and-image-testing)
+     - [Live Checkout and Order Testing](#live-checkout-and-order-testing)
    - [User Feedback Testing](#user-feedback-testing)
    - [Responsive Testing](#responsive-testing)
 
@@ -389,13 +391,799 @@ Case & Connect Wholesalers — Colour Palette
 
 ![Colour Palette](home/static/images/colour-palette.png)
 
+#### Colour Contrast Testing
+
+Colour contrast testing was carried out to assess the
+readability and accessibility of the website's colour
+combinations against WCAG accessibility guidelines.
+
+<details>
+<summary>View Colour Contrast Testing Results</summary>
+
+**Black**
+
+![Black Contrast](home/static/images/ratio-color-black.png)
+
+**Light Blue**
+
+![Light Blue Contrast](home/static/images/ratio-color-lightblue.png)
+
+**Light Grey**
+
+![Light Grey Contrast](home/static/images/ratio-color-lightgrey.png)
+
+**Pale Blue**
+
+![Pale Blue Contrast](home/static/images/ratio-color-pale-blue.png)
+
+**Royal Blue**
+
+![Royal Blue Contrast](home/static/images/ratio-color-royal-blue.png)
+
+**White**
+
+![White Contrast](home/static/images/ratio-color-white.png)
+
+</details>
+
 ### Typography
+
+The website uses Bootstrap's default system font stack, which provides a clean, modern and professional appearance.
+
+Segoe UI is displayed on Windows devices, while other operating systems use their respective system fonts. Bold headings create a clear visual hierarchy, helping users distinguish between sections and navigate the website easily.
+
+System fonts also avoid the need to download external font files.
 
 ### Images
 
+All product and promotional images used throughout Case & Connect Wholesalers were AI generated using Adobe Firefly.
+
+The images were created to maintain a consistent visual style and complement the website's modern and professional design.
+
+Product images are hosted using Cloudinary, allowing them to be stored and displayed on the deployed Heroku website.
+
 ### Wireframes
 
-### Shopping Bag Functionality Testing
+## Features
+
+### Navigation Bar
+
+The navigation bar is displayed throughout the website, providing users with easy access to the main pages and features.
+
+- The website logo allows users to return to the homepage.
+- Navigation links provide access to Home, Shop All and Why Us.
+- Login and registration options are available to unauthenticated users.
+- Registered users can access their account and order history after logging in.
+- The shopping bag icon allows users to access their bag and displays the number of different products added.
+- The navigation bar adapts to different screen sizes to provide a responsive browsing experience.
+
+<details>
+<summary>Desktop Navigation Bar - Logged In</summary>
+
+![Logged In Navbar](home/static/images/navbar-logged-in.png)
+
+</details>
+
+<details>
+<summary>Desktop Navigation Bar - Logged Out</summary>
+
+![Logged Out Navbar](home/static/images/navbar-logged-out.png)
+
+</details>
+
+<details>
+<summary>Mobile Navigation Bar - Expanded Menu</summary>
+
+![Mobile Navbar](home/static/images/navbar-opened-menu.png)
+
+</details>
+
+### Home Page
+
+The homepage introduces Case & Connect Wholesalers and provides users with an overview of the business and its product range.
+
+- The hero section introduces the business and its purpose.
+- Call-to-action buttons encourage users to browse products or open a trade account.
+- Product category cards allow users to browse specific product ranges.
+- The bestsellers section showcases selected products.
+- The homepage uses a responsive layout to accommodate desktop, tablet and mobile devices.
+
+<details>
+<summary>Hero Section</summary>
+
+![Hero Section](home/static/images/hero-image1.png)
+
+</details>
+
+<details>
+<summary>Shop by Category</summary>
+
+![Shop by Category](home/static/images/homepage-categories.png)
+
+</details>
+
+<details>
+<summary>Proven Sellers</summary>
+
+![Proven Sellers](home/static/images/homepage-proven-sellers.png)
+
+</details>
+
+### Shop All
+
+The Shop All page allows customers to browse the full range of wholesale products available on the website.
+
+- Products are displayed in a structured card layout.
+- Category filters allow customers to browse specific product ranges.
+- The search functionality allows users to find products quickly.
+- Product cards display images, product names and prices.
+- Customers can select a product to view further information.
+- A message is displayed when no products match the search criteria.
+- The product grid adapts to different screen sizes.
+
+<details>
+<summary>Shop All Page</summary>
+
+![Shop All Page](home/static/images/shop-all.png)
+
+</details>
+
+<details>
+<summary>Category Filtering</summary>
+
+![Category Filtering](home/static/images/shop-all-filter.png)
+
+</details>
+
+<details>
+<summary>Product Search Results</summary>
+
+![Product Search Results](home/static/images/shop-all-search.png)
+
+</details>
+
+### Product Details
+
+The Product Details page provides customers with further information about their selected product before placing an order.
+
+- A larger product image allows customers to view the product clearly.
+- Product information includes the name, description, price and available stock.
+- Quantity controls allow customers to increase or decrease their desired order quantity.
+- A minimum order quantity of 10 units supports the wholesale business model.
+- Stock validation prevents customers from ordering more than the available quantity.
+- The Add to Order button allows customers to add products to their shopping bag.
+- A confirmation message provides feedback when a product is successfully added.
+
+<details>
+<summary>Product Details Page</summary>
+
+![Product Details](home/static/images/product-details.png)
+
+</details>
+
+### Shopping Bag
+
+The shopping bag allows customers to review and manage their selected products before proceeding to checkout.
+
+- Displays product images, names, prices and quantities.
+- Allows customers to update quantities or remove products.
+- Calculates individual subtotals and the overall order total.
+- Enforces the minimum wholesale order quantity of 10 units per product.
+- Provides options to continue shopping or proceed to checkout.
+
+<details>
+<summary>Shopping Bag</summary>
+
+![Shopping Bag](home/static/images/product-added.png)
+
+</details>
+
+### Checkout
+
+The checkout page provides a secure and straightforward process for customers to complete their wholesale orders.
+
+- Allows customers to enter their contact and delivery information.
+- Displays an order summary with product quantities and the total cost.
+- Uses Stripe to securely process payments in test mode.
+- Validates required fields before completing the order.
+- Prevents duplicate orders from being created after successful payment.
+- Redirects customers to the order confirmation page following successful payment.
+
+<details>
+<summary>Checkout Page</summary>
+
+![Checkout Page](home/static/images/checkout.png)
+
+</details>
+
+### Order Confirmation
+
+The order confirmation page reassures customers that their order has been successfully placed and payment has been received.
+
+- Displays a unique order number.
+- Displays the Payment Confirmed status.
+- Provides a summary of the purchased products and order total.
+- Clears the shopping bag following successful payment.
+- Prevents duplicate orders when the confirmation page is refreshed.
+
+<details>
+<summary>Order Confirmation Page</summary>
+
+![Order Confirmation](home/static/images/order-confirmation.png)
+
+</details>
+
+### Registration
+
+The registration page allows new customers to create a trade account.
+
+- Allows customers to register using their account details.
+- Validates required fields during registration.
+- Prevents registration using an existing email address.
+- Displays an error message when passwords do not match.
+- Includes a password visibility toggle, allowing users to check their password before submitting.
+- Provides a link to the login page for existing customers.
+
+<details>
+<summary>Registration Page</summary>
+
+![Registration Page](home/static/images/registration.png)
+
+</details>
+
+### Login
+
+The login page allows existing customers to securely access their trade accounts.
+
+- Allows registered customers to enter their login credentials.
+- Includes a password visibility toggle to help users check their password.
+- Displays an error message when incorrect login credentials are entered.
+- Provides a link to the registration page for new customers.
+- Allows authenticated customers to access their account details and order history.
+
+<details>
+<summary>Login Page</summary>
+
+![Login Page](home/static/images/login1.png)
+
+</details>
+
+### My Account
+
+The My Account page allows registered customers to manage their account information and review their order history.
+
+- Displays the customer's account information.
+- Displays previous orders directly on the My Account page.
+- Allows customers to review their order history.
+- Provides an option to edit account details.
+- Restricts access to authenticated users.
+
+<details>
+<summary>My Account Page</summary>
+
+![My Account](home/static/images/my-account.png)
+
+</details>
+
+### Edit Account Details
+
+The Edit Account Details page allows registered customers to update their personal and account information.
+
+- Displays the customer's existing account details.
+- Allows customers to update their information.
+- Validates the information entered before saving changes.
+- Helps customers keep their account information up to date.
+- Restricts access to authenticated users.
+
+<details>
+<summary>Edit Account Details Page</summary>
+
+![Edit Account Details](home/static/images/edit-account-details.png)
+
+</details>
+
+### Sign Out
+
+The Sign Out page allows customers to securely log out of their trade accounts.
+
+- Displays a confirmation message before signing out.
+- Prevents accidental sign-outs by requiring confirmation.
+- Ends the customer's authenticated session.
+- Helps protect account information when using shared devices.
+
+<details>
+<summary>Sign Out Page</summary>
+
+![Sign Out](home/static/images/sign-out.png)
+
+</details>
+
+### Why Us
+
+The Why Us page introduces the business and explains the benefits of choosing Case & Connect Wholesalers.
+
+- Displays a clear, centred page heading.
+- Highlights reliable products, simple ordering and helpful support.
+- Includes an Open a Trade Account call-to-action button.
+- Maintains a consistent colour scheme and responsive layout.
+
+<details>
+<summary>Why Us Page</summary>
+
+![Why Us Page](home/static/images/why-us.png)
+
+</details>
+
+### Footer
+
+The footer provides customers with quick access to useful links and business information.
+
+- Displays the business name and tagline.
+- Includes social media icons for Instagram, Facebook and LinkedIn.
+- Provides contact information.
+- Includes quick links to Shop All and Why Us.
+- Displays account links depending on whether the customer is logged in or logged out.
+- Displays copyright information.
+- Maintains a consistent design throughout the website.
+
+<details>
+<summary>Footer - Logged In</summary>
+
+![Footer Logged In](home/static/images/footer-logged-in.png)
+
+</details>
+
+<details>
+<summary>Footer - Logged Out</summary>
+
+![Footer Logged Out](home/static/images/footer-logged-out.png)
+
+</details>
+
+### Future Features
+
+Although the website provides the core functionality required for a wholesale e-commerce platform, the following features could be implemented in future development:
+
+- Individual Order Details - Allow customers to view a detailed breakdown of previous orders.
+- Order Tracking - Allow customers to track the progress of their orders.
+- Wishlist - Allow customers to save products for future purchases.
+- Bulk Discounts - Offer discounted prices based on the quantity ordered.
+- Low Stock Notifications - Notify customers when products are back in stock.
+- Customer Reviews - Allow customers to leave product ratings and reviews.
+- Contact Form - Allow customers to submit enquiries directly through the website.
+- Downloadable Invoices - Allow customers to download invoices for their business records.
+
+## Database Design
+
+The database uses Django's Object-Relational Mapping (ORM) to manage data and relationships between models.
+
+### Models
+
+#### Category Model
+
+The Category model organises products into categories, allowing customers to browse and filter products.
+
+| Field | Field Type | Description |
+| --- | --- | --- |
+| id | Primary Key | Unique category identifier |
+| name | CharField | Category name (maximum 100 characters) |
+
+#### Product Model
+
+The Product model stores product information, pricing, stock levels and images.
+
+| Field | Field Type | Description |
+| --- | --- | --- |
+| id | Primary Key | Unique product identifier |
+| name | CharField | Product name (maximum 200 characters) |
+| description | TextField | Product description |
+| price | DecimalField | Product price with two decimal places |
+| stock | PositiveIntegerField | Available stock, defaulting to 0 |
+| category | ForeignKey | Optional relationship to the Category model |
+| image | ImageField | Optional product image |
+
+#### Order Model
+
+The Order model stores customer contact details, delivery
+information, order totals and payment status.
+
+| Field | Field Type | Description |
+| --- | --- | --- |
+| id | Primary Key | Unique order identifier |
+| user | ForeignKey | Optional relationship to the User model |
+| full_name | CharField | Customer's full name |
+| email | EmailField | Customer's email address |
+| phone_number | CharField | Customer's contact number |
+| address_line_1 | CharField | Primary delivery address |
+| address_line_2 | CharField | Optional additional address |
+| town_or_city | CharField | Delivery town or city |
+| postcode | CharField | Delivery postcode |
+| country | CharField | Delivery country |
+| date | DateTimeField | Automatically recorded order creation date |
+| order_total | DecimalField | Total cost of the order |
+| payment_status | BooleanField | Indicates whether payment is confirmed |
+| stock_issue | BooleanField | Indicates whether a stock issue occurred |
+| stripe_payment_intent_id | CharField | Unique Stripe payment intent identifier, when provided |
+
+#### CustomerProfile Model
+
+The CustomerProfile model stores additional customer
+contact and delivery information associated with a
+registered user account.
+
+| Field | Field Type | Description |
+| --- | --- | --- |
+| id | Primary Key | Unique customer profile identifier |
+| user | OneToOneField | Relationship to the User model |
+| phone_number | CharField | Customer's contact number |
+| address_line_1 | CharField | Primary delivery address |
+| address_line_2 | CharField | Additional delivery address |
+| town_or_city | CharField | Delivery town or city |
+| postcode | CharField | Delivery postcode |
+| country | CharField | Delivery country |
+
+#### User Model
+
+The User model is provided by Django's built-in
+authentication system and manages user accounts,
+authentication and access permissions.
+
+| Field | Field Type | Description |
+| --- | --- | --- |
+| id | Primary Key | Unique user identifier |
+| username | CharField | Unique username |
+| first_name | CharField | User's first name |
+| last_name | CharField | User's last name |
+| email | EmailField | User's email address |
+| password | CharField | Securely hashed password |
+| is_active | BooleanField | Indicates whether the account is active |
+| is_staff | BooleanField | Controls access to the admin site |
+| is_superuser | BooleanField | Grants all permissions |
+| date_joined | DateTimeField | Account creation date |
+| last_login | DateTimeField | Most recent login date |
+
+### Entity Relationship Diagram (ERD)
+
+The Entity Relationship Diagram illustrates the structure of the database and the relationships between the six main models. It demonstrates how customer accounts, products, categories and orders are connected through primary and foreign keys.
+
+The diagram was created using dbdiagram.io.
+
+![Entity Relationship Diagram](home/static/images/database-erd.png)
+
+## Technologies Used
+
+### Languages
+
+- **HTML5** - Used to structure the website and its content.
+- **CSS3** - Used to style the website and create responsive layouts.
+- **JavaScript** - Used to provide interactive functionality and support the Stripe payment process.
+- **Python** - Used to develop the backend functionality, manage database operations and process customer orders.
+
+### Frameworks and Libraries
+
+- **Django Cloudinary Storage** - Used to integrate Cloudinary media storage with Django.
+- **Bootstrap 5** - Used to create responsive layouts, navigation, forms, buttons and product cards.
+- **Django Allauth** - Used to manage user registration, authentication and sign-out functionality.
+- **Font Awesome** - Used to provide icons throughout the website.
+- **Stripe** - Used to integrate payment processing and handle payment confirmations in test mode.
+- **Django Storages** - Used to support external file storage.
+- **Cloudinary** - Used to store and deliver product images on the deployed website.
+- **Gunicorn** - Used as the production web server for the deployed application.
+- **WhiteNoise** - Used to serve static files in the production environment.
+- **Pillow** - Used to support image handling in Django.
+- **Psycopg** - Used to connect Django to the PostgreSQL database.
+- **dj-database-url** - Used to configure the database connection through an environment variable.
+
+### Databases
+
+- **SQLite** - Used as the local database during development and testing.
+- **PostgreSQL** - Used as the production database on Heroku to store products, customer accounts, orders and order details.
+
+### Tools and Platforms
+
+- **Visual Studio Code** - Used to write, edit and manage the project code.
+- **Git** - Used for version control throughout development.
+- **GitHub** - Used to store the project repository, track changes and manage user stories through GitHub Issues.
+- **Heroku** - Used to deploy and host the live website.
+- **Figma** - Used to create desktop, tablet and mobile wireframes.
+- **dbdiagram.io** - Used to create the Entity Relationship Diagram (ERD).
+- **Stripe Dashboard** - Used to monitor and verify test payments.
+- **Stripe CLI** - Used to test webhook events during local development.
+- **Chrome Developer Tools** - Used to inspect, debug and test responsive layouts.
+- **Lighthouse** - Used to assess performance, accessibility, best practices and SEO.
+- **WAVE** - Used to evaluate website accessibility.
+- **W3C Validators** - Used to validate HTML and CSS.
+- **Adobe Firefly** - Used to generate images for the website.
+- **TinyPNG** - Used to convert images to WebP format and optimise image file sizes to improve website performance.
+- **Coolors** - Used to check colour contrast ratios and support accessible colour choices throughout the website.
+
+## Testing
+
+### W3C HTML Validation
+
+The W3C HTML Validator was used to check the rendered HTML for errors and ensure compliance with HTML standards.
+
+#### Home Page
+
+Initial validation identified two errors caused by a missing closing `</div>` tag in the category section. After correcting the issue, the page was retested locally and passed with no errors.
+
+<details>
+<summary>Home Page - Before Fix</summary>
+
+![HTML validation before fix](home/static/images/html-validation-home-before.png)
+
+</details>
+
+<details>
+<summary>Home Page - After Fix</summary>
+
+![HTML validation after fix](home/static/images/html-validation-home-after.png)
+
+</details>
+
+#### Shop All Page
+
+The Shop All page was validated with no errors. No corrections were required.
+
+<details>
+<summary>Shop All HTML Validation</summary>
+
+![Shop All HTML validation](home/static/images/html-validation-shop-all.png)
+
+</details>
+
+#### Product Details Page
+
+The Product Details page was validated with no errors. No corrections were required.
+
+<details>
+<summary>Product Details HTML Validation</summary>
+
+![Product Details HTML validation](home/static/images/html-validation-product-details.png)
+
+</details>
+
+#### Shopping Bag Page
+
+The Shopping Bag page was validated with products in the bag and passed with no errors. No corrections were required.
+
+<details>
+<summary>Shopping Bag HTML Validation</summary>
+
+![Shopping Bag HTML validation](home/static/images/html-validation-shopping-bag.png)
+
+</details>
+
+#### Empty Shopping Bag
+
+The Shopping Bag page was also validated in its empty state to ensure the alternative content contained no HTML errors. No corrections were required.
+
+<details>
+<summary>Empty Shopping Bag HTML Validation</summary>
+
+![Empty Shopping Bag HTML validation](home/static/images/html-validation-empty-bag.png)
+
+</details>
+
+#### Checkout Page
+
+Initial validation identified a warning due to the absence of an h1 heading. The Checkout title was changed from a span element to an h1 heading.
+
+Further validation identified a skipped heading level between h1 and h3. The heading hierarchy was corrected while retaining the existing visual styling.
+
+The page was retested and passed with no errors.
+
+<details>
+<summary>Checkout HTML Validation - Initial Warning</summary>
+
+![Initial warning](home/static/images/html-validation-checkout-before.png)
+
+</details>
+
+<details>
+<summary>Checkout HTML Validation - Heading Hierarchy Error</summary>
+
+![Heading hierarchy error](home/static/images/html-validation-checkout-before2.png)
+
+</details>
+
+<details>
+<summary>Checkout HTML Validation - After Fixes</summary>
+
+![Successful validation](home/static/images/html-validation-checkout-after.png)
+
+</details>
+
+#### Order Confirmation Page
+
+The Order Confirmation page was validated following a successful test payment and passed with no errors. No corrections were required.
+
+<details>
+<summary>Order Confirmation HTML Validation</summary>
+
+![Order Confirmation HTML validation](home/static/images/html-validation-order-confirmation.png)
+
+</details>
+
+#### My Account Page
+
+Initial validation identified two HTML errors caused by a missing closing div tag in the My Account page container.
+
+The missing closing tag was added before the Django endblock tag. The page was retested and passed with no errors.
+
+<details>
+<summary>My Account HTML Validation - Before Fix</summary>
+
+![My Account validation before fix](home/static/images/html-validation-my-account-before.png)
+
+</details>
+
+<details>
+<summary>My Account HTML Validation - After Fix</summary>
+
+![My Account validation after fix](home/static/images/html-validation-my-account-after.png)
+
+</details>
+
+#### Edit Account Details Page
+
+The Edit Account Details page was validated with no errors. No corrections were required.
+
+<details>
+<summary>Edit Account Details HTML Validation</summary>
+
+![Edit Account Details HTML validation](home/static/images/html-validation-edit-details.png)
+
+</details>
+
+#### Login Page
+
+The Login page was validated with no errors. No corrections were required.
+
+<details>
+<summary>Login HTML Validation</summary>
+
+![Login HTML validation](home/static/images/html-validation-login.png)
+
+</details>
+
+#### Registration Page
+
+Initial validation identified four HTML errors and one heading hierarchy warning.
+
+The main heading was changed from h2 to h1, and the Django form rendering was changed from form.as_p to form.as_div to correct the invalid HTML structure.
+
+CSS styling was updated to restore the spacing between form fields. The password requirements were retained above the password input to improve usability.
+
+The page was retested and passed with no HTML errors. A new test account was successfully registered to confirm that the registration functionality remained operational.
+
+<details>
+<summary>Registration HTML Validation - Before Fixes</summary>
+
+![Registration validation before fixes](home/static/images/html-validation-registration-before.png)
+
+</details>
+
+<details>
+<summary>Registration HTML Validation - After Fixes</summary>
+
+![Registration validation after fixes](home/static/images/html-validation-registration-after.png)
+
+</details>
+
+#### Sign Out Page
+
+The initial HTML validation identified a warning due to
+the absence of an h1 heading. The heading was changed
+from h2 to h1 while retaining the original appearance
+using Bootstrap styling.
+
+The page was revalidated successfully.
+
+<details>
+<summary>Validation Logout Before Fix</summary>
+
+![Sign Out Before](home/static/images/html-validation-logout-before.png)
+
+</details>
+
+<details>
+<summary>Validation Logout After Fix</summary>
+
+![Sign Out After](home/static/images/html-validation-logout-after.png)
+
+</details>
+
+#### Why Us Page
+
+The Why Us page was validated using the W3C HTML
+Validator, with no errors identified.
+
+<details>
+<summary>HTML Validation Why-Us Results</summary>
+
+![Why Us HTML Validation](home/static/images/html-validation-why-us.png)
+
+</details>
+
+### W3C CSS Validation
+
+The custom style.css file was validated using the
+W3C CSS Validation Service.
+
+The stylesheet successfully passed CSS Level 3
+validation with no errors. No corrections were required.
+
+<details>
+<summary>CSS Validation Results</summary>
+
+![CSS Validation](home/static/images/css-validation.png)
+
+</details>
+
+### JavaScript Validation
+
+### Python Validation
+
+### Lighthouse Testing
+
+#### Mobile Lighthouse Testing
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Home | 94 | 100 | 77 | 91 |
+| Shop All | 93 | 100 | 77 | 91 |
+| Product Details | 98 | 98 | 77 | 91 |
+| Shopping Bag | 100 | 100 | 77 | 100 |
+| Checkout | 96 | 94 | 73 | 91 |
+| Order Confirmation | 98 | 100 | 100 | 100 |
+| My Account | 98 | 95 | 100 | 91 |
+| Edit Account Details | 98 | 100 | 100 | 100 |
+| Login | 98 | 94 | 100 | 91 |
+| Registration | 98 | 94 | 100 | 91 |
+| Sign Out | 98 | 100 | 100 | 91 |
+| Why Us | 98 | 98 | 100 | 91 |
+
+#### Desktop Lighthouse Testing
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Home | 100 | 100 | 77 | 100 |
+| Shop All | 100 | 100 | 77 | 100 |
+| Product Details | 100 | 100 | 77 | 100 |
+| Shopping Bag | 100 | 100 | 77 | 100 |
+| Checkout | 99 | 100 | 77 | 100 |
+| Order Confirmation | 100 | 100 | 100 | 100 |
+| My Account | 100 | 100 | 100 | 100 |
+| Edit Account Details | 100 | 100 | 100 | 100 |
+| Login | 100 | 100 | 100 | 100 |
+| Registration | 100 | 100 | 100 | 100 |
+| Sign Out | 100 | 100 | 100 | 100 |
+| Why Us | 100 | 100 | 100 | 100 |
+
+#### Lighthouse Issues and Fixes
+
+| Page | Device Tested | Issue Identified | Fix Implemented | Result |
+|---|---|---|---|---|
+| Home | Mobile | Missing main landmark | Added a main HTML element | Improved accessibility |
+| Home | Mobile | Incorrect footer heading structure | Corrected footer heading hierarchy | Accessibility improved from 96 to 100 following both fixes |
+| Shopping Bag | Mobile | Incorrect heading hierarchy | Changed h3 to h2 while retaining Bootstrap styling | Accessibility improved to 100 |
+| Shopping Bag | Mobile and Desktop | Excessive spacing within product cards | Adjusted CSS styling and spacing | Improved responsive layout |
+| Checkout | Mobile and Desktop | Missing form label associations | Added matching label attributes using Django's id_for_label | Desktop accessibility improved to 100 |
+| My Account | Desktop | Insufficient colour contrast on Logout link | Changed the link to a darker text colour | Accessibility improved from 95 to 100 |
+| Login | Desktop | Password visibility button missing an accessible name | Added an aria-label attribute | Accessibility improved from 94 to 100 |
+| Why Us | Desktop | Incorrect heading hierarchy | Changed card headings from h3 to h2 while retaining Bootstrap styling | Accessibility improved from 98 to 100 |
+
+All accessibility improvements were implemented across the website, benefiting both mobile and desktop users. Pages were retested following the changes to assess the effectiveness of the improvements.
+
+During Lighthouse testing, some pages received a Best Practices score of 77. Third-party cookie warnings associated with Cloudinary were identified during the investigation. These warnings have been documented as a known limitation of the current implementation.
+
+### WAVE Accessibility Testing
+
+
+### Manual Testing
+
+#### Shopping Bag Functionality Testing
 
 Test |	Expected Result |	Actual Result |	Status |
 |---|---|---|---|
@@ -405,6 +1193,62 @@ Test |	Expected Result |	Actual Result |	Status |
 |Decrease quantity from 3 to 2 |	Subtotal and total recalculate |	Both updated to £17.98 | Pass |
 |Enter quantity of 0 |	Browser prevents submission	| Validation warning displayed |	Pass |
 |Enter quantity above stock | Browser prevents submission | Validation warning displayed | Pass |
+
+#### Stripe Payment Testing
+
+Stripe was integrated into the checkout system to allow customers to make secure payments. Testing was carried out locally using Stripe's test environment and Stripe CLI to check that payments were processed correctly.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Successful Stripe payment | Payment completes successfully | Payment completed and confirmation page displayed | Pass |
+| Payment status update | Order marked as paid after successful payment | Payment status checkbox ticked in Django Admin | Pass |
+| Duplicate order prevention | Repeated checkout submissions do not create additional orders | Order count remained at 8 after repeated submissions | Pass |
+| Shopping bag after payment | Shopping bag clears after successful payment | Shopping bag was empty | Pass |
+| New order after payment | A new checkout creates a separate order | Order count increased from 8 to 9 | Pass |
+| Unpaid order status | New order remains unpaid until payment succeeds | Order 9 payment status remained unticked | Pass |
+| Repeat checkout submission |	Existing pending order is reused |	Order count remained at 12 | Pass |
+| Refresh payment confirmation |	No duplicate order created | Order count remained at 12 | Pass|
+| Customer order history|	Paid order displays with product details|	Order #12 displayed Black USB Hubs, quantity 1, £15.99|	Pass|
+
+**Test Results:** All 9 manual Stripe payment tests passed successfully in the local development environment.
+
+### Stock Management Testing
+
+Additional manual testing was carried out in both the local development environment and the deployed Heroku application to verify that stock quantities were updated correctly following successful payments.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Local stock reduction | Stock decreases by the purchased quantity | Stock reduced correctly by 10 units following successful payments | Pass |
+| Live stock reduction | Stock decreases from 100 to 90 after purchasing 10 units | Stock successfully reduced to 90 | Pass |
+| Refresh order confirmation | Stock is not deducted again | Stock remained at 90 | Pass |
+| Reprocess an already-paid order | Stock remains unchanged | Order 31 returned True and stock remained at 10 | Pass |
+
+**Test Results:** All four stock management tests passed successfully. Duplicate payment processing was tested directly through the Django shell using the `confirm_order_payment()` function.
+
+#### Checkout Bag Changes Testing
+
+Additional manual testing was carried out to verify that changes to the shopping bag were reflected in the final order.
+
+During testing, checkout was started without completing payment. The shopping bag was then updated with additional products before returning to checkout.
+
+The checkout process was updated to refresh the existing unpaid order's line items and total to match the current shopping bag.
+
+**Result:** Pass — Order #15 was completed successfully with all three products displayed in the customer's order history. The order total was £27.97, matching the checkout summary.
+
+#### My Account Manual Testing
+
+Manual testing was carried out to verify that customers could view their account information and completed orders.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Access My Account | Account page displays for logged-in users | Account page displayed successfully | Pass |
+| View completed orders | Paid orders appear in order history | Completed orders displayed successfully | Pass |
+| View order details | Product names, quantities and prices are displayed | Order #15 displayed all three purchased products | Pass |
+| Check order total | Total matches the completed checkout | Order #15 displayed the correct total of £27.97 | Pass |
+| Order history sorting | Most recent orders appear first | Order #15 appeared above previous orders | Pass |
+
+**Test Results:** All five manual My Account tests passed successfully.
+
 
 ### Automated Testing
 
@@ -435,7 +1279,7 @@ python manage.py test bag
 
 Django's test framework created a separate test database, allowing the tests to run without modifying the development database.
 
-### Checkout Automated Tests
+#### Checkout Automated Tests
 
 Automated testing was carried out using Django's built-in `TestCase` framework to check the checkout page, form validation and order line item calculations.
 
@@ -470,7 +1314,7 @@ After deploying Case & Connect Wholesalers to Heroku, I carried out additional t
 
 **Outcome:** The shopping bag counter and Stripe test checkout worked as expected on the deployed Heroku website.
 
-### Live Product and Image Testing
+#### Live Product and Image Testing
 
 After importing 24 additional products into the Heroku PostgreSQL database, I carried out manual testing to confirm that the products and their images displayed correctly on the deployed website.
 
@@ -484,7 +1328,7 @@ After importing 24 additional products into the Heroku PostgreSQL database, I ca
 
 **Test Results:** All five manual product and image tests passed successfully on the deployed Heroku website.
 
-### Live Checkout and Order Testing
+#### Live Checkout and Order Testing
 
 | Test | Expected Result | Actual Result | Status |
 |---|---|---|---|
@@ -496,58 +1340,9 @@ After importing 24 additional products into the Heroku PostgreSQL database, I ca
 
 **Test Results:** All five live checkout and order tests passed successfully. Order #69 was confirmed, the shopping bag cleared, and no duplicate order was observed during testing.
 
-## Lighthouse Testing
+### User Feedback Testing
 
-### Mobile Lighthouse Testing
-
-| Page | Performance | Accessibility | Best Practices | SEO |
-|---|---:|---:|---:|---:|
-| Home | 94 | 100 | 77 | 91 |
-| Shop All | 93 | 100 | 77 | 91 |
-| Product Details | 98 | 98 | 77 | 91 |
-| Shopping Bag | 100 | 100 | 77 | 100 |
-| Checkout | 96 | 94 | 73 | 91 |
-| Order Confirmation | 98 | 100 | 100 | 100 |
-| My Account | 98 | 95 | 100 | 91 |
-| Edit Account Details | 98 | 100 | 100 | 100 |
-| Login | 98 | 94 | 100 | 91 |
-| Registration | 98 | 94 | 100 | 91 |
-| Sign Out | 98 | 100 | 100 | 91 |
-| Why Us | 98 | 98 | 100 | 91 |
-
-### Desktop Lighthouse Testing
-
-| Page | Performance | Accessibility | Best Practices | SEO |
-|---|---:|---:|---:|---:|
-| Home | 100 | 100 | 77 | 100 |
-| Shop All | 100 | 100 | 77 | 100 |
-| Product Details | 100 | 100 | 77 | 100 |
-| Shopping Bag | 100 | 100 | 77 | 100 |
-| Checkout | 99 | 100 | 77 | 100 |
-| Order Confirmation | 100 | 100 | 100 | 100 |
-| My Account | 100 | 100 | 100 | 100 |
-| Edit Account Details | 100 | 100 | 100 | 100 |
-| Login | 100 | 100 | 100 | 100 |
-| Registration | 100 | 100 | 100 | 100 |
-| Sign Out | 100 | 100 | 100 | 100 |
-| Why Us | 100 | 100 | 100 | 100 |
-
-### Lighthouse Issues and Fixes
-
-| Page | Device Tested | Issue Identified | Fix Implemented | Result |
-|---|---|---|---|---|
-| Home | Mobile | Missing main landmark | Added a main HTML element | Improved accessibility |
-| Home | Mobile | Incorrect footer heading structure | Corrected footer heading hierarchy | Accessibility improved from 96 to 100 following both fixes |
-| Shopping Bag | Mobile | Incorrect heading hierarchy | Changed h3 to h2 while retaining Bootstrap styling | Accessibility improved to 100 |
-| Shopping Bag | Mobile and Desktop | Excessive spacing within product cards | Adjusted CSS styling and spacing | Improved responsive layout |
-| Checkout | Mobile and Desktop | Missing form label associations | Added matching label attributes using Django's id_for_label | Desktop accessibility improved to 100 |
-| My Account | Desktop | Insufficient colour contrast on Logout link | Changed the link to a darker text colour | Accessibility improved from 95 to 100 |
-| Login | Desktop | Password visibility button missing an accessible name | Added an aria-label attribute | Accessibility improved from 94 to 100 |
-| Why Us | Desktop | Incorrect heading hierarchy | Changed card headings from h3 to h2 while retaining Bootstrap styling | Accessibility improved from 98 to 100 |
-
-All accessibility improvements were implemented across the website, benefiting both mobile and desktop users. Pages were retested following the changes to assess the effectiveness of the improvements.
-
-During Lighthouse testing, some pages received a Best Practices score of 77. Third-party cookie warnings associated with Cloudinary were identified during the investigation. These warnings have been documented as a known limitation of the current implementation.
+### Responsive Testing
 
 ## Bugs and Fixes
 
@@ -605,7 +1400,7 @@ During Lighthouse testing, some pages received a Best Practices score of 77. Thi
 
 **Result:** All 24 new products were successfully imported, increasing the total from 13 to 37. I checked the live Django admin and Shop All page and confirmed that the products and their Cloudinary images were displaying correctly.
 
-## Stripe CLI Authentication Issue
+### Stripe CLI Authentication Issue
 
 **Issue:** While testing Stripe webhooks locally, the Stripe CLI authentication session expired, preventing webhook testing from continuing.
 
@@ -614,6 +1409,56 @@ During Lighthouse testing, some pages received a Best Practices score of 77. Thi
 **Fix:** Logged back into Stripe using the Stripe CLI and restarted the webhook listener.
 
 **Result:** The webhook listener connected successfully, allowing Stripe payment events to be forwarded to the Django application. Successful payments were then confirmed in Django Admin.
+
+### Stripe CLI - Incorrect Sandbox Account
+
+**Issue:** Successful test payments were not appearing in the local Stripe webhook listener.
+
+**Cause:** The Stripe CLI was connected to a different sandbox account from the one used by the website.
+
+**Fix:** Used the correct sandbox API key to start the Stripe CLI listener and updated the local webhook signing secret in `env.py`.
+
+**Result:** Payment confirmation events were successfully received by the local webhook listener.
+
+### Stripe Webhook - HTTP 400 Error
+
+**Issue:** The Stripe webhook listener received payment events but returned HTTP 400 responses.
+
+**Cause:** Incorrect indentation placed the HTTP 400 return statement outside the exception block, causing valid webhook requests to be rejected.
+
+**Fix:** Corrected the indentation in `checkout/webhooks.py` so that HTTP 400 responses were only returned when webhook verification failed.
+
+**Result:** Webhook requests were successfully processed and returned HTTP 200 responses.
+
+### Automated Testing - Minimum Wholesale Quantity
+
+**Issue:** Existing shopping bag tests required updating after the minimum wholesale order quantity was introduced.
+
+**Cause:** The original tests used quantities below the new minimum requirement of 10 units.
+
+**Fix:** Updated `bag/tests.py` to use valid wholesale quantities, adjusted the stock limits and recalculated the expected totals.
+
+**Result:** All six shopping bag automated tests passed successfully.
+
+### README - File Encoding Issue
+
+**Issue:** Git identified the README as a binary file, and the text displayed unreadable characters in VS Code.
+
+**Cause:** The README had been encoded using UTF-16 instead of UTF-8.
+
+**Fix:** Converted the README to UTF-8 and checked that the original content was preserved.
+
+**Result:** The README displayed correctly in both VS Code and GitHub, including images, tables and navigation links.
+
+### Checkout - Incorrect Indentation
+
+**Issue:** An indentation error was identified in the checkout calculation logic.
+
+**Cause:** Code within the shopping bag processing loop was incorrectly indented.
+
+**Fix:** Corrected the indentation in `checkout/views.py` to ensure that quantity validation, subtotal calculations and order totals were processed correctly.
+
+**Result:** Checkout functionality was retested successfully, and payments and stock updates worked as expected.
 
 ### Django Secret Key Exposed on GitHub
 
@@ -628,59 +1473,11 @@ During Lighthouse testing, some pages received a Best Practices score of 77. Thi
 **Security Note:** The original key was replaced because it had been exposed in the GitHub repository.
 
 
-### Stripe Payment Testing
 
-Stripe was integrated into the checkout system to allow customers to make secure payments. Testing was carried out locally using Stripe's test environment and Stripe CLI to check that payments were processed correctly.
 
-| Test | Expected Result | Actual Result | Status |
-|---|---|---|---|
-| Successful Stripe payment | Payment completes successfully | Payment completed and confirmation page displayed | Pass |
-| Payment status update | Order marked as paid after successful payment | Payment status checkbox ticked in Django Admin | Pass |
-| Duplicate order prevention | Repeated checkout submissions do not create additional orders | Order count remained at 8 after repeated submissions | Pass |
-| Shopping bag after payment | Shopping bag clears after successful payment | Shopping bag was empty | Pass |
-| New order after payment | A new checkout creates a separate order | Order count increased from 8 to 9 | Pass |
-| Unpaid order status | New order remains unpaid until payment succeeds | Order 9 payment status remained unticked | Pass |
-| Repeat checkout submission |	Existing pending order is reused |	Order count remained at 12 | Pass |
-| Refresh payment confirmation |	No duplicate order created | Order count remained at 12 | Pass|
-| Customer order history|	Paid order displays with product details|	Order #12 displayed Black USB Hubs, quantity 1, £15.99|	Pass|
 
-**Test Results:** All 9 manual Stripe payment tests passed successfully in the local development environment.
 
-### Stock Management Testing
 
-Additional manual testing was carried out in both the local development environment and the deployed Heroku application to verify that stock quantities were updated correctly following successful payments.
-
-| Test | Expected Result | Actual Result | Status |
-|---|---|---|---|
-| Local stock reduction | Stock decreases by the purchased quantity | Stock reduced correctly by 10 units following successful payments | Pass |
-| Live stock reduction | Stock decreases from 100 to 90 after purchasing 10 units | Stock successfully reduced to 90 | Pass |
-| Refresh order confirmation | Stock is not deducted again | Stock remained at 90 | Pass |
-
-**Test Results:** All three stock management tests passed successfully.
-
-### Checkout Bag Changes Testing
-
-Additional manual testing was carried out to verify that changes to the shopping bag were reflected in the final order.
-
-During testing, checkout was started without completing payment. The shopping bag was then updated with additional products before returning to checkout.
-
-The checkout process was updated to refresh the existing unpaid order's line items and total to match the current shopping bag.
-
-**Result:** Pass — Order #15 was completed successfully with all three products displayed in the customer's order history. The order total was £27.97, matching the checkout summary.
-
-### My Account Manual Testing
-
-Manual testing was carried out to verify that customers could view their account information and completed orders.
-
-| Test | Expected Result | Actual Result | Status |
-|---|---|---|---|
-| Access My Account | Account page displays for logged-in users | Account page displayed successfully | Pass |
-| View completed orders | Paid orders appear in order history | Completed orders displayed successfully | Pass |
-| View order details | Product names, quantities and prices are displayed | Order #15 displayed all three purchased products | Pass |
-| Check order total | Total matches the completed checkout | Order #15 displayed the correct total of £27.97 | Pass |
-| Order history sorting | Most recent orders appear first | Order #15 appeared above previous orders | Pass |
-
-**Test Results:** All five manual My Account tests passed successfully.
 
 
 **Stripe Webhooks**
