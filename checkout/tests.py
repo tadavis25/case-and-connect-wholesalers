@@ -25,7 +25,7 @@ class CheckoutTests(TestCase):
         }
 
         form = OrderForm(data=form_data)
-        self.assertTrue(form.is_valid(), form.errors)   
+        self.assertTrue(form.is_valid(), form.errors)
 
     def test_checkout_form_missing_email(self):
         from .forms import OrderForm
@@ -45,12 +45,11 @@ class CheckoutTests(TestCase):
         form = OrderForm(data=form_data)
 
         self.assertFalse(form.is_valid())
-        self.assertIn('email', form.errors) 
+        self.assertIn('email', form.errors)
 
     def test_order_line_item_total(self):
         from decimal import Decimal
         from products.models import Product
-
 
         product = Product.objects.create(
             name='Test Phone Case',
@@ -67,7 +66,6 @@ class CheckoutTests(TestCase):
                     postcode='SW1A 1AA',
                     country='United Kingdom',
         )
-                
         line_item = OrderLineItem(
             order=order,
             product=product,

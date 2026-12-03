@@ -52,22 +52,23 @@ https://github.com/tadavis25/case-and-connect-wholesalers
 6. ## [Technologies Used](#technologies-used)
    - [Languages](#languages)
    - [Frameworks and Libraries](#frameworks-and-libraries)
-   - [Database](#database)
+   - [Databases](#databases)
    - [Stripe](#stripe)
-   - [Cloud Services and Deployment](#cloud-services-and-deployment)
-   - [Development and Version Control](#development-and-version-control)
-   - [Design and Optimisation Tools](#design-and-optimisation-tools)
+   - [Tools and Platforms](#tools-and-platforms)
 
 7. ## [Testing](#testing)
    - [W3C HTML Validation](#w3c-html-validation)
    - [W3C CSS Validation](#w3c-css-validation)
    - [JavaScript Validation](#javascript-validation)
    - [Python Validation](#python-validation)
+   - [WAVE Accessibility Testing](#wave-accessibility-testing)
+     - [WAVE Testing Results](#wave-testing-results)
+     - [WAVE Alerts and Improvements](#wave-alerts-and-improvements)
+     - [WAVE Testing Evidence](#wave-testing-evidence)
    - [Lighthouse Testing](#lighthouse-testing)
      - [Mobile Lighthouse Testing](#mobile-lighthouse-testing)
      - [Desktop Lighthouse Testing](#desktop-lighthouse-testing)
-     - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes)
-   - [WAVE Accessibilty Testing](#wave-accessibility-testing)  
+     - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes) 
    - [Manual Testing](#manual-testing)
      - [Shopping Bag Functionality Testing](#shopping-bag-functionality-testing)
      - [Stripe Payment Testing](#stripe-payment-testing)
@@ -861,6 +862,7 @@ The diagram was created using dbdiagram.io.
 
 ### Frameworks and Libraries
 
+- **Django** - Used as the main web framework to develop the backend functionality, manage database models, views and URL routing.
 - **Django Cloudinary Storage** - Used to integrate Cloudinary media storage with Django.
 - **Bootstrap 5** - Used to create responsive layouts, navigation, forms, buttons and product cards.
 - **Django Allauth** - Used to manage user registration, authentication and sign-out functionality.
@@ -878,6 +880,14 @@ The diagram was created using dbdiagram.io.
 
 - **SQLite** - Used as the local database during development and testing.
 - **PostgreSQL** - Used as the production database on Heroku to store products, customer accounts, orders and order details.
+
+### Stripe 
+
+- **Stripe API** – Used to process secure online payments during checkout.
+- **Stripe Payment Element** – Used to display the payment form and collect payment details securely.
+- **Stripe Webhooks** – Used to notify the Django application when a payment succeeds and update the order's payment status.
+- **Stripe CLI** – Used during local development to test and forward webhook events to the Django application.
+
 
 ### Tools and Platforms
 
@@ -1123,7 +1133,271 @@ validation with no errors. No corrections were required.
 
 ### JavaScript Validation
 
+The custom JavaScript embedded within the HTML templates
+was validated using JSHint.
+
+During validation, warnings were identified relating to
+ECMAScript compatibility and the formatting of conditional
+expressions. These were resolved by updating the JSHint
+configuration and correcting the code formatting.
+
+The external Stripe variable was also declared within
+JSHint to recognise the Stripe JavaScript library.
+
+### JavaScript Validation Results
+
+| Page | Functionality | Result |
+| --- | --- | --- |
+| Login | Password visibility toggle | Pass |
+| Registration | Password visibility toggle | Pass |
+| Checkout | Stripe payment functionality | Pass |
+
+<details>
+<summary>Login JavaScript Validation - Before and After</summary>
+
+**Before Fixes**
+
+![Login JavaScript Before](home/static/images/js-validation-login-before.png)
+
+**After Fixes**
+
+![Login JavaScript After](home/static/images/js-validation-login-after.png)
+
+</details>
+
+<details>
+<summary>Registration JavaScript Validation - Before and After</summary>
+
+**Before Fixes**
+
+![Registration JavaScript Before](home/static/images/js-validation-registration-before.png)
+
+**After Fixes**
+
+![Registration JavaScript After](home/static/images/js-validation-registration-after.png)
+
+</details>
+
+<details>
+<summary>Checkout JavaScript Validation</summary>
+
+![Checkout JavaScript Validation](home/static/images/js-validation-checkout.png)
+
+</details>
+
 ### Python Validation
+
+The Python code was validated using pycodestyle to check compliance with PEP 8 coding standards.
+
+During validation, several formatting issues were identified and corrected, including:
+
+- Incorrect indentation.
+- Trailing whitespace.
+- Excessive blank lines.
+- Missing newlines at the end of files.
+- Lines exceeding the 79-character limit.
+
+Following these corrections, all four Django apps were validated again with no issues reported. Automatically generated migration files and cache directories were excluded from validation.
+
+| Django App | Validation Result |
+| --- | --- |
+| Home | Pass |
+| Products | Pass |
+| Bag | Pass |
+| Checkout | Pass |
+
+All 10 automated Django tests were rerun following the corrections and passed successfully.
+
+<details>
+<summary>Home App Python Validation</summary>
+
+![Home Validation](home/static/images/python-validation-home.png)
+
+</details>
+
+<details>
+<summary>Products App - Before and After</summary>
+
+**Before Fixes**
+
+![Products Before](home/static/images/python-validation-products-before.png)
+
+**After Fixes**
+
+![Products After](home/static/images/python-validation-products-after.png)
+
+</details>
+
+<details>
+<summary>Shopping Bag App - Before and After</summary>
+
+**Before Fixes**
+
+![Bag Before](home/static/images/python-validation-bag-before.png)
+
+**After Fixes**
+
+![Bag After](home/static/images/python-validation-bag-after.png)
+
+</details>
+
+<details>
+<summary>Checkout App - Before Fixes</summary>
+
+![Checkout Before](home/static/images/python-validation-checkout-before.png)
+
+**After Fixes**
+
+![Checkout Before](home/static/images/python-validation-checkout-after.png)
+
+</details>
+
+<details>
+<summary>Combined Python Validation - Final Results</summary>
+
+![Final Python Validation](home/static/images/python-validation-after.png)
+
+</details>
+
+### WAVE Accessibility Testing
+
+The WAVE Web Accessibility Evaluation Tool was used
+to assess the accessibility of 12 pages across the
+Case & Connect Wholesalers website.
+
+Testing included colour contrast, heading structure,
+alternative text, form labels and ARIA attributes.
+
+All 12 pages achieved an AIM score of 10/10, with
+no detected accessibility or contrast errors.
+
+#### WAVE Testing Results
+
+| Page | Errors | Contrast Errors | Alerts | AIM Score |
+| --- | --- | --- | --- | --- |
+| Home | 0 | 0 | 1 | 10/10 |
+| Shop All | 0 | 0 | 1 | 10/10 |
+| Product Details | 0 | 0 | 2 | 10/10 |
+| Shopping Bag | 0 | 0 | 2 | 10/10 |
+| Checkout | 0 | 0 | 1 | 10/10 |
+| Order Confirmation | 0 | 0 | 1 | 10/10 |
+| My Account | 0 | 0 | 1 | 10/10 |
+| Edit Account Details | 0 | 0 | 1 | 10/10 |
+| Login | 0 | 0 | 1 | 10/10 |
+| Registration | 0 | 0 | 1 | 10/10 |
+| Sign Out | 0 | 0 | 1 | 10/10 |
+| Why Us | 0 | 0 | 1 | 10/10 |
+
+#### WAVE Alerts and Improvements
+
+During initial testing, WAVE identified a possible
+heading alert in the footer. The heading markup was
+updated, and subsequent testing confirmed that
+the alert was resolved.
+
+The remaining redundant link alerts relate to the
+website logo and Home navigation link directing
+users to the same page.
+
+Possible heading alerts were also identified for
+the product price and shopping bag total.
+
+These alerts require manual review. Automated
+testing alone does not guarantee full accessibility
+compliance.
+
+#### WAVE Testing Evidence
+
+<details>
+<summary>Home Page</summary>
+
+**Before**
+
+![WAVE Home](home/static/images/wave-home-before.png)
+
+**After**
+
+![WAVE Home](home/static/images/wave-home-after.png)
+
+</details>
+
+<details>
+<summary>Shop All</summary>
+
+![WAVE Shop All](home/static/images/wave-shop-all.png)
+
+</details>
+
+<details>
+<summary>Product Details</summary>
+
+![WAVE Product Details](home/static/images/wave-product-details.png)
+
+</details>
+
+<details>
+<summary>Shopping Bag</summary>
+
+![WAVE Shopping Bag](home/static/images/wave-shopping-bag.png)
+
+</details>
+
+<details>
+<summary>Checkout</summary>
+
+![WAVE Checkout](home/static/images/wave-checkout.png)
+
+</details>
+
+<details>
+<summary>Order Confirmation</summary>
+
+![WAVE Order Confirmation](home/static/images/wave-order-confirmation.png)
+
+</details>
+
+<details>
+<summary>My Account</summary>
+
+![WAVE My Account](home/static/images/wave-my-account.png)
+
+</details>
+
+<details>
+<summary>Edit Account Details</summary>
+
+![WAVE Edit Details](home/static/images/wave-edit-details.png)
+
+</details>
+
+<details>
+<summary>Login</summary>
+
+![WAVE Login](home/static/images/wave-login.png)
+
+</details>
+
+<details>
+<summary>Registration</summary>
+
+![WAVE Registration](home/static/images/wave-registration.png)
+
+</details>
+
+<details>
+<summary>Sign Out</summary>
+
+![WAVE Sign Out](home/static/images/wave-sign-out.png)
+
+</details>
+
+<details>
+<summary>Why Us</summary>
+
+![WAVE Why Us](home/static/images/wave-why-us.png)
+
+</details>
+
 
 ### Lighthouse Testing
 
@@ -1178,12 +1452,11 @@ All accessibility improvements were implemented across the website, benefiting b
 
 During Lighthouse testing, some pages received a Best Practices score of 77. Third-party cookie warnings associated with Cloudinary were identified during the investigation. These warnings have been documented as a known limitation of the current implementation.
 
-### WAVE Accessibility Testing
-
-
 ### Manual Testing
 
 #### Shopping Bag Functionality Testing
+
+Initial shopping bag functionality testing was carried out before the minimum wholesale order quantity of 10 units per product was introduced. These results have been retained to demonstrate testing throughout the development process.
 
 Test |	Expected Result |	Actual Result |	Status |
 |---|---|---|---|
@@ -1193,6 +1466,35 @@ Test |	Expected Result |	Actual Result |	Status |
 |Decrease quantity from 3 to 2 |	Subtotal and total recalculate |	Both updated to £17.98 | Pass |
 |Enter quantity of 0 |	Browser prevents submission	| Validation warning displayed |	Pass |
 |Enter quantity above stock | Browser prevents submission | Validation warning displayed | Pass |
+
+##### Updated Wholesale Quantity Testing
+
+Following the introduction of the minimum wholesale order quantity of 10 units per product, additional manual testing was carried out using the Colourful Phone Grip, priced at £5.99 per unit.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Add 10 units to bag | Product added with correct quantity and total | Quantity 10, total £59.90 | Pass |
+| Increase quantity from 10 to 20 | Subtotal and total recalculate | Total updated to £119.80 | Pass |
+| Decrease quantity from 20 to 10 | Subtotal and total recalculate | Total returned to £59.90 | Pass |
+| Enter quantity of 9 | Browser prevents submission | Minimum quantity validation warning displayed | Pass |
+| Enter quantity above available stock | Browser prevents submission | Maximum stock validation warning displayed | Pass |
+| Remove product | Shopping bag becomes empty | Product removed and bag cleared | Pass |
+
+<details>
+<summary>Minimum Quantity Validation</summary>
+
+![Minimum Quantity Validation](home/static/images/minimum-quantity-validation.png)
+
+</details>
+
+<details>
+<summary>Maximum Stock Validation</summary>
+
+![Maximum Stock Validation](home/static/images/maximum-stock-validation.png)
+
+</details>
+
+All six manual tests passed, confirming that shopping bag quantity updates, total calculations, browser quantity validation and product removal worked as expected.
 
 #### Stripe Payment Testing
 
@@ -1341,6 +1643,46 @@ After importing 24 additional products into the Heroku PostgreSQL database, I ca
 **Test Results:** All five live checkout and order tests passed successfully. Order #69 was confirmed, the shopping bag cleared, and no duplicate order was observed during testing.
 
 ### User Feedback Testing
+
+User feedback testing was carried out by a family member who tested the website from account registration through to completing a successful test purchase. The feedback helped identify usability improvements and confirm that key purchasing features were functioning correctly.
+
+#### Feedback and Improvements
+
+| Feedback Received | Action Taken | Retesting Result |
+|---|---|---|
+| Email address appeared to become the username automatically | Registration was retested using separate email and username values. Browser autofill was identified as a possible cause. | Registration successful using a different username. |
+| Unable to view the password when registering | Password visibility eye icons were added inside both password fields. | Pass |
+| Create Account button appeared unresponsive | Registration was attempted again successfully. The original cause could not be confirmed. | Pass |
+
+#### Positive User Feedback
+
+| Feature Tested | Feedback Received | Result |
+|---|---|---|
+| Duplicate email registration | Registration using an existing email address was prevented. | Pass |
+| Product search | Products could be searched successfully. | Pass |
+| Product details | Product descriptions were clear and informative. | Pass |
+| Add to bag | Products were successfully added to the shopping bag. | Pass |
+| Bag calculations | Order totals were calculated automatically. | Pass |
+| Remove products | Products could be removed from the bag. | Pass |
+| Shopping bag navigation | The shopping bag and its contents were accessible. | Pass |
+| Checkout form | Customer and billing details could be entered successfully. | Pass |
+| Payment process | The user could proceed to payment and enter test card details. | Pass |
+| Stripe payment | Test payment was completed successfully. | Pass |
+| Wholesale quantities | Product quantities could be adjusted while respecting the minimum order quantity of 10 units. | Pass |
+
+The feedback was valuable in identifying improvements to the registration experience, particularly the addition of password visibility controls. Subsequent testing confirmed that the registration and purchasing processes were functioning as expected.
+
+#### Mentor Feedback and Improvements
+
+During a mentor review, feedback was provided on the website's functionality and purchasing process. This feedback helped identify areas requiring clarification and further development.
+
+| Mentor Feedback | Action Taken | Retesting Result |
+|---|---|---|
+| Open a Trade Account button appeared unresponsive | Clarified that the mentor was already logged into an existing account. | Behaviour explained and acknowledged by mentor. |
+| Add to Order button on the homepage was not working | Corrected the functionality to allow products to be added directly to the shopping bag. | Pass - Products successfully added to the bag. |
+| Available stock quantities remained unchanged after a purchase | Implemented stock management functionality to automatically reduce available stock following successful payment. | Pass - Stock quantities decreased correctly after successful purchases. |
+
+The mentor's feedback contributed to improvements in the purchasing process and stock management functionality. Further testing was carried out to confirm that the implemented changes worked as expected.
 
 ### Responsive Testing
 
@@ -1503,15 +1845,6 @@ Stripe API keys and the webhook signing secret are accessed through environment 
 **Further Testing Required**
 
 Further testing could include interrupted payments and simultaneous purchases by multiple customers to verify stock availability and payment handling under concurrent usage.
-
-## Technologies Used
-### Stripe 
-
-- **Stripe API** – Used to process secure online payments during checkout.
-- **Stripe Payment Element** – Used to display the payment form and collect payment details securely.
-- **Stripe Webhooks** – Used to notify the Django application when a payment succeeds and update the order's payment status.
-- **Stripe CLI** – Used during local development to test and forward webhook events to the Django application.
-
 
 ## Reflections
 
