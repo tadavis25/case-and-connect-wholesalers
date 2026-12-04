@@ -71,10 +71,12 @@ https://github.com/tadavis25/case-and-connect-wholesalers
      - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes) 
    - [Manual Testing](#manual-testing)
      - [Shopping Bag Functionality Testing](#shopping-bag-functionality-testing)
+       - [Updated Wholesale Quantity Testing](#updated-wholesale-quantity-testing)
      - [Stripe Payment Testing](#stripe-payment-testing)
      - [Stock Management Testing](#stock-management-testing)
      - [Checkout Bag Changes Testing](#checkout-bag-changes-testing)
      - [My Account Manual Testing](#my-account-manual-testing)
+     - [Custom 404 Error Page Testing](#custom-404-error-page-testing)
    - [Automated Testing](#automated-testing)
      - [Shopping Bag Automated Tests](#shopping-bag-automated-tests)
      - [Checkout Automated Tests](#checkout-automated-tests)
@@ -904,6 +906,7 @@ The diagram was created using dbdiagram.io.
 - **WAVE** - Used to evaluate website accessibility.
 - **W3C Validators** - Used to validate HTML and CSS.
 - **Adobe Firefly** - Used to generate images for the website.
+- **Icons 8** - Used for logo and favicon.
 - **TinyPNG** - Used to convert images to WebP format and optimise image file sizes to improve website performance.
 - **Coolors** - Used to check colour contrast ratios and support accessible colour choices throughout the website.
 
@@ -1551,6 +1554,17 @@ Manual testing was carried out to verify that customers could view their account
 
 **Test Results:** All five manual My Account tests passed successfully.
 
+#### Custom 404 Error Page Testing
+
+A custom 404 error page was created to provide users with a clear message and a link back to the homepage when an invalid URL is accessed.
+
+Local testing was carried out using Django's test client without modifying the project's security settings.
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Access an invalid URL | HTTP 404 response | 404 returned | Pass |
+| Custom template rendering | Custom error page content returned | Content verified | Pass |
+
 
 ### Automated Testing
 
@@ -1642,6 +1656,7 @@ After importing 24 additional products into the Heroku PostgreSQL database, I ca
 
 **Test Results:** All five live checkout and order tests passed successfully. Order #69 was confirmed, the shopping bag cleared, and no duplicate order was observed during testing.
 
+
 ### User Feedback Testing
 
 User feedback testing was carried out by a family member who tested the website from account registration through to completing a successful test purchase. The feedback helped identify usability improvements and confirm that key purchasing features were functioning correctly.
@@ -1685,6 +1700,104 @@ During a mentor review, feedback was provided on the website's functionality and
 The mentor's feedback contributed to improvements in the purchasing process and stock management functionality. Further testing was carried out to confirm that the implemented changes worked as expected.
 
 ### Responsive Testing
+
+Responsive testing was carried out throughout the development process to ensure that the website was accessible, functional and visually consistent across mobile, tablet and desktop screen sizes.
+
+Chrome DevTools was used to simulate different screen sizes and identify layout, navigation and usability issues. Adjustments were made where necessary to improve the user experience across different devices.
+
+#### Mobile Testing
+
+| Page Tested | Expected Result | Status |
+|---|---|---|
+| Home | Hero section, navigation and product cards display correctly | Pass |
+| Shop All | Product cards, category filters and search fit the screen | Pass |
+| Product Details | Product images, descriptions and quantity controls display correctly | Pass |
+| Shopping Bag | Product information, quantity controls and totals remain accessible | Pass |
+| Checkout | Customer details and payment fields fit the screen | Pass |
+| Order Confirmation | Order information displays clearly | Pass |
+| My Account | Customer information and order history remain readable | Pass |
+| Edit Account Details | Form fields and buttons display correctly | Pass |
+| Login | Login form fits the screen | Pass |
+| Registration | Registration form fits the screen | Pass |
+| Sign Out | Confirmation message and buttons display correctly | Pass |
+| Why Us | Information cards, text, call-to-action button and footer display correctly | Pass |
+
+<details>
+<summary>Mobile Responsive Testing Evidence</summary>
+
+![Mobile Responsive Testing](home/static/images/responsive-mobile-why-us.png)
+
+</details>
+
+#### Tablet Testing
+
+Tablet responsive testing was carried out using Chrome DevTools at a viewport size of 768 x 768 pixels.
+
+| Page Tested | Expected Result | Status |
+|---|---|---|
+| Home | Hero section, navigation and product cards display correctly | Pass |
+| Shop All | Two-column product grid, category filters and search display correctly | Pass |
+| Product Details | Product image, description and quantity controls fit the screen | Pass |
+| Shopping Bag | Product information, quantity controls, totals and buttons display correctly | Pass |
+| Checkout | Contact details, delivery fields, payment section and order summary fit the screen | Pass |
+| Order Confirmation | Order information remains clear and readable | Pass |
+| My Account | Customer details and order history display correctly | Pass |
+| Edit Account Details | Form fields and buttons fit the screen | Pass |
+| Login | Login form and password visibility control display correctly | Pass |
+| Registration | Registration fields and password visibility controls display correctly | Pass |
+| Sign Out | Confirmation message and buttons display correctly | Pass |
+| Why Us | Three-column information cards, text, button and footer display correctly | Pass |
+
+All tablet layout checks passed, with no additional layout changes required during this round of testing.
+
+<details>
+<summary>Tablet Responsive Testing Evidence</summary>
+
+![Tablet Responsive Testing](home/static/images/responsive-tablet-shop-all.png)
+
+</details>
+
+#### Desktop Testing
+
+Desktop responsive testing was carried out using Chrome DevTools at a viewport size of 1440 x 900 pixels.
+
+| Page Tested | Expected Result | Status |
+|---|---|---|
+| Home | Hero section, navigation and product cards display correctly | Pass |
+| Shop All | Product grid, category filters and search display correctly | Pass |
+| Product Details | Product image, description and quantity controls align correctly | Pass |
+| Shopping Bag | Product information, quantity controls and totals display correctly | Pass |
+| Checkout | Customer details, delivery fields and order summary align correctly | Pass |
+| Order Confirmation | Order information displays clearly | Pass |
+| My Account | Customer details and order history display correctly | Pass |
+| Edit Account Details | Form fields and buttons align correctly | Pass |
+| Login | Login form and password visibility control display correctly | Pass |
+| Registration | Registration form and password visibility controls display correctly | Pass |
+| Sign Out | Confirmation message and buttons display correctly | Pass |
+| Why Us | Information cards, text and call-to-action button display correctly | Pass |
+
+All desktop layout checks passed, with no additional layout changes required during this round of testing.
+
+<details>
+<summary>Desktop Responsive Testing Evidence</summary>
+
+![Desktop Responsive Testing](home/static/images/responsive-desktop-home.png)
+
+</details>
+
+#### Responsive Issues and Fixes
+
+During responsive testing, several layout and spacing issues were identified and resolved to improve the user experience across different screen sizes.
+
+| Issue Identified | Fix Implemented | Retesting Result |
+|---|---|---|
+| Product grid layout on tablet devices | Adjusted the responsive grid layout | Pass |
+| Homepage category card alignment on tablet devices | Adjusted the card layout and spacing | Pass |
+| Excessive spacing in the shopping bag summary | Reduced unnecessary spacing | Pass |
+| Excessive spacing within the checkout layout | Adjusted spacing between form sections | Pass |
+
+Following these improvements, responsive testing was completed across mobile, tablet and desktop screen sizes. All 12 pages passed the final layout checks, with no further responsive issues identified during testing.
+
 
 ## Bugs and Fixes
 
