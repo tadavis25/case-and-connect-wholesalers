@@ -1565,6 +1565,17 @@ Local testing was carried out using Django's test client without modifying the p
 | Access an invalid URL | HTTP 404 response | 404 returned | Pass |
 | Custom template rendering | Custom error page content returned | Content verified | Pass |
 
+**Live Website Testing:** The custom 404 error page was successfully tested on the deployed Heroku website. The error message, navigation and footer displayed correctly, and the Return to Homepage button successfully redirected the user to the homepage.
+
+**Result:** Pass
+
+<details>
+<summary>Custom 404 Error Page Evidence</summary>
+
+![Custom 404 Error Page](home/static/images/404-page.png)
+
+</details>
+
 
 ### Automated Testing
 
