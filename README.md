@@ -87,11 +87,13 @@ https://github.com/tadavis25/case-and-connect-wholesalers
    - [Responsive Testing](#responsive-testing)
 
 8. ## [Bugs and Fixes](#bugs-and-fixes)
+   - [Resolved Issues](#resolved-issues)
 
 9. ## [Security and Payment Integration](#security-and-payment-integration)
    - [Stripe Webhooks](#stripe-webhooks)
    - [Duplicate Order Prevention](#duplicate-order-prevention)
    - [Security](#security)
+   - [Further Testing Required](#further-testing-required)
 
 10. ## [Deployment](#deployment)
     - [Heroku Deployment](#heroku-deployment)
@@ -99,11 +101,13 @@ https://github.com/tadavis25/case-and-connect-wholesalers
     - [Local Deployment](#local-deployment)
 
 11. ## [Credits](#credits)
-    - [Code](#code)
-    - [AI](#ai)
-    - [Media](#media)
+    - [Code and Learning Resources](#code-and-learning-resources)
+    - [Images and Icons](#images-and-icons)
+    - [Acknowledgements](#acknowledgements)
 
 12. ## [Reflections](#reflections)
+
+
 
 ## Project Overview
 
@@ -1812,6 +1816,8 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 ## Bugs and Fixes
 
+### Resolved Issues
+
 #### Automated Testing – Decimal Comparison Error
 
 **Issue:** The shopping bag total test initially failed with the following assertion error:
@@ -1856,7 +1862,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** The checkout form test passed successfully, and all 10 automated tests passed.
 
-### New Products Not Appearing on Heroku
+#### New Products Not Appearing on Heroku
 
 **Issue:** After adding 24 new products through the local Django admin, I noticed they were not appearing on my deployed Heroku website.
 
@@ -1866,7 +1872,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** All 24 new products were successfully imported, increasing the total from 13 to 37. I checked the live Django admin and Shop All page and confirmed that the products and their Cloudinary images were displaying correctly.
 
-### Stripe CLI Authentication Issue
+#### Stripe CLI Authentication Issue
 
 **Issue:** While testing Stripe webhooks locally, the Stripe CLI authentication session expired, preventing webhook testing from continuing.
 
@@ -1876,7 +1882,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** The webhook listener connected successfully, allowing Stripe payment events to be forwarded to the Django application. Successful payments were then confirmed in Django Admin.
 
-### Stripe CLI - Incorrect Sandbox Account
+#### Stripe CLI - Incorrect Sandbox Account
 
 **Issue:** Successful test payments were not appearing in the local Stripe webhook listener.
 
@@ -1896,7 +1902,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** Webhook requests were successfully processed and returned HTTP 200 responses.
 
-### Automated Testing - Minimum Wholesale Quantity
+#### Automated Testing - Minimum Wholesale Quantity
 
 **Issue:** Existing shopping bag tests required updating after the minimum wholesale order quantity was introduced.
 
@@ -1906,7 +1912,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** All six shopping bag automated tests passed successfully.
 
-### README - File Encoding Issue
+#### README - File Encoding Issue
 
 **Issue:** Git identified the README as a binary file, and the text displayed unreadable characters in VS Code.
 
@@ -1916,7 +1922,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** The README displayed correctly in both VS Code and GitHub, including images, tables and navigation links.
 
-### Checkout - Incorrect Indentation
+#### Checkout - Incorrect Indentation
 
 **Issue:** An indentation error was identified in the checkout calculation logic.
 
@@ -1926,7 +1932,7 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Result:** Checkout functionality was retested successfully, and payments and stock updates worked as expected.
 
-### Django Secret Key Exposed on GitHub
+#### Django Secret Key Exposed on GitHub
 
 **Issue:** During development, the Django `SECRET_KEY` was accidentally included directly in `settings.py` and pushed to GitHub.
 
@@ -1938,15 +1944,9 @@ Following these improvements, responsive testing was completed across mobile, ta
 
 **Security Note:** The original key was replaced because it had been exposed in the GitHub repository.
 
+## Security and Payment Integration
 
-
-
-
-
-
-
-
-**Stripe Webhooks**
+### Stripe Webhooks
 
 A Stripe webhook was implemented to receive payment confirmation events. When a `payment_intent.succeeded` event is received and verified, the corresponding order is processed and stock levels are updated if the payment has not already been processed.
 
@@ -1956,19 +1956,123 @@ An indentation error in the webhook handler was also identified and corrected.
 
 Testing on the deployed Heroku website confirmed that stock reduced from 100 to 90 following a successful test purchase of 10 units. A subsequent check confirmed that stock remained at 90.
 
-**Duplicate Order Prevention**
+### Duplicate Order Prevention
 
 A `pending_order_id` was stored in the Django session to reuse an existing unpaid order during repeated checkout submissions. A Stripe idempotency key was also added when creating the PaymentIntent.
 
 Testing confirmed that repeated checkout submissions did not create additional orders in the tested session. After a successful payment, the shopping bag and pending order were cleared, allowing a new order to be created.
 
-**Security**
+### Security
 
 Stripe API keys and the webhook signing secret are accessed through environment variables rather than being written directly into the Django settings file.
 
-**Further Testing Required**
+### Further Testing Required 
 
 Further testing could include interrupted payments and simultaneous purchases by multiple customers to verify stock availability and payment handling under concurrent usage.
+
+## Deployment
+
+### Heroku Deployment
+
+The Case & Connect Wholesalers website was deployed to Heroku using GitHub for version control, Heroku PostgreSQL for the production database and Cloudinary for media storage.
+
+The deployment process involved the following steps:
+
+1. Log in to Heroku and create a new application.
+2. Choose a unique application name and select the appropriate region.
+3. Add the Heroku PostgreSQL database.
+4. Configure the required environment variables in the Heroku Settings tab.
+5. Ensure that `requirements.txt` and `Procfile` are included in the GitHub repository.
+6. Configure Django's production settings, including `DEBUG=False` and `ALLOWED_HOSTS`.
+7. Navigate to the Deploy tab in Heroku.
+8. Select GitHub as the deployment method.
+9. Connect the Case & Connect Wholesalers repository.
+10. Select the main branch and click Deploy Branch.
+11. Once deployment is successful, click Open App.
+12. Test the deployed website to confirm that functionality, product images, database records and Stripe test payments work correctly.
+
+### Environment Variables
+
+Environment variables were used to store sensitive configuration information securely, rather than hardcoding credentials into the project files.
+
+The following environment variables were configured for the project:
+
+| Environment Variable | Purpose |
+| --- | --- |
+| `SECRET_KEY` | Django application security |
+| `DATABASE_URL` | Connection to the PostgreSQL database |
+| `CLOUDINARY_URL` | Cloudinary media storage configuration |
+| `STRIPE_PUBLIC_KEY` | Stripe payment integration |
+| `STRIPE_SECRET_KEY` | Server-side Stripe payment processing |
+| `STRIPE_WH_SECRET` | Stripe webhook signature verification |
+
+For local development, sensitive credentials are stored in `env.py`, which is excluded from version control through `.gitignore`.
+
+For production, environment variables are configured through the Heroku Config Vars section.
+
+Stripe operates in test mode for this educational project, and no real payments are processed.
+
+### Local Deployment
+
+To run the project locally, follow the steps below:
+
+1. Clone the GitHub repository:
+
+   `git clone https://github.com/tadavis25/case-and-connect-wholesalers.git`
+
+2. Open the project folder in VS Code.
+3. Create a virtual environment:
+
+   `python -m venv .venv`
+
+4. Activate the virtual environment on Windows:
+
+   `.venv\Scripts\activate`
+
+5. Install the required dependencies:
+
+   `pip install -r requirements.txt`
+
+6. Create an `env.py` file in the project root and configure the required environment variables listed above.
+7. Ensure that `env.py` is included in `.gitignore`.
+8. Apply the database migrations:
+
+   `python manage.py migrate`
+
+9. Create a superuser to access the Django administration panel:
+
+   `python manage.py createsuperuser`
+
+10. Start the development server:
+
+    `python manage.py runserver`
+
+11. Open `http://127.0.0.1:8000/` in a web browser.
+
+Valid Stripe test credentials and Cloudinary configuration are required to test payment processing and media storage functionality.
+
+## Credits
+
+### Code and Learning Resources
+
+- [Code Institute](https://codeinstitute.net/) – Learning materials and the Boutique Ado walkthrough provided guidance throughout the development of this project.
+- [Django Documentation](https://docs.djangoproject.com/) – Reference for Django functionality and configuration.
+- [Bootstrap 5.3.8](https://getbootstrap.com/) – Responsive layouts, styling and components.
+- [Stripe Documentation](https://docs.stripe.com/) – Guidance for payment integration and webhook configuration.
+- [ChatGPT](https://chatgpt.com/) – AI assistance was used throughout development for code generation, explanations, debugging, troubleshooting, testing and README documentation.
+
+### Images and Icons
+
+- [Adobe Firefly](https://firefly.adobe.com/) – Used to generate all product images for the website.
+- [Icons8](https://icons8.com/) – Mobile charger icon used as the website favicon and logo.
+- [Font Awesome](https://fontawesome.com/) – Used for navigation, social media and other interface icons throughout the website.
+
+### Acknowledgements
+
+- My mentor for providing guidance, constructive feedback and recommendations throughout the development process.
+- Code Institute for providing the learning materials and resources required to complete this project.
+- My sister for taking the time to test the website and provide valuable feedback that contributed to improvements in functionality and usability.
+
 
 ## Reflections
 
