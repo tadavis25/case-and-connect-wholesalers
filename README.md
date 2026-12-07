@@ -9,6 +9,11 @@ https://case-connect-wholesalers-ce5fe481ff43.herokuapp.com/
 Repository:
 https://github.com/tadavis25/case-and-connect-wholesalers
 
+Django Administration
+The Django administration panel is used by authorised administrators to manage products, categories, users and orders.
+
+The administration area is restricted to authorised staff accounts.
+
 1. ## [Project Overview](#project-overview)
    - [Purpose](#purpose)
    - [Business Model](#business-model)
@@ -26,6 +31,10 @@ https://github.com/tadavis25/case-and-connect-wholesalers
    - [Typography](#typography)
    - [Images](#images)
    - [Wireframes](#wireframes)
+      - [Mobile Wireframes](#mobile-wireframes-375px)
+      - [Tablet Wireframes](#tablet-wireframes-768px)
+      - [Desktop Wireframes](#desktop-wireframes-1440px) 
+      - [404 Page Not Found](#404-page-not-found)
 
 4. ## [Features](#features)
    - [Navigation Bar](#navigation-bar)
@@ -67,7 +76,9 @@ https://github.com/tadavis25/case-and-connect-wholesalers
      - [WAVE Testing Evidence](#wave-testing-evidence)
    - [Lighthouse Testing](#lighthouse-testing)
      - [Mobile Lighthouse Testing](#mobile-lighthouse-testing)
+     - [Mobile Lighthouse Evidence](#mobile-lighthouse-evidence)
      - [Desktop Lighthouse Testing](#desktop-lighthouse-testing)
+     - [Desktop Lighthouse Evidence](#desktop-lighthouse-evidence)
      - [Lighthouse Issues and Fixes](#lighthouse-issues-and-fixes) 
    - [Manual Testing](#manual-testing)
      - [Shopping Bag Functionality Testing](#shopping-bag-functionality-testing)
@@ -450,6 +461,153 @@ The images were created to maintain a consistent visual style and complement the
 Product images are hosted using Cloudinary, allowing them to be stored and displayed on the deployed Heroku website.
 
 ### Wireframes
+
+Wireframes were created using Figma to plan the layout, structure and navigation of Case & Connect Wholesalers. Designs were produced for mobile, tablet and desktop screen sizes to ensure a responsive and consistent user experience across different devices.
+
+The wireframes provided a visual guide throughout the development process, helping to establish the placement of key features, content and navigation elements. Some design elements were refined during development to improve usability, accessibility and the overall appearance of the website.
+
+#### Mobile Wireframes (375px)
+
+<details>
+<summary>View Mobile Wireframes</summary>
+
+**Home Page**
+
+![Mobile Home 1](home/static/images/mobile-375-home1-wireframe.png)
+
+![Mobile Home 2](home/static/images/mobile-375-home2-wireframe.png)
+
+**Shop All**
+
+![Mobile Shop All](home/static/images/mobile-375-shop-all-wireframe.png)
+
+**Why Us**
+
+![Mobile Why Us](home/static/images/mobile-375-why-us-wireframe.png)
+
+**My Account**
+
+![Mobile My Account](home/static/images/mobile-375-my-account-wireframe.png)
+
+**Shopping Bag**
+
+![Mobile Shopping Bag](home/static/images/mobile-375-shopping-bag-wireframe.png)
+
+**Login**
+
+![Mobile Login](home/static/images/mobile-375-login-wireframe.png)
+
+**Register**
+
+![Mobile Register](home/static/images/mobile-375-register-wireframe.png)
+
+**Checkout**
+
+![Mobile Checkout](home/static/images/mobile-375-checkout-wireframe.png)
+
+</details>
+
+#### Tablet Wireframes (768px)
+
+<details>
+<summary>View Tablet Wireframes</summary>
+
+**Home Page**
+
+![Tablet Home 1](home/static/images/tablet-768-home1-wireframe.png)
+
+![Tablet Home 2](home/static/images/tablet-768-home2-wireframe.png)
+
+**Shop All**
+
+![Tablet Shop All](home/static/images/tablet-768-shop-all-wireframe.png)
+
+**Why Us**
+
+![Tablet Why Us](home/static/images/tablet-768-why-us-wireframe.png)
+
+**My Account**
+
+![Tablet My Account](home/static/images/tablet-768-my-account-wireframe.png)
+
+**Shopping Bag**
+
+![Tablet Shopping Bag](home/static/images/tablet-768-shopping-bag-wireframe.png)
+
+**Login**
+
+![Tablet Login](home/static/images/tablet-768-login-wireframe.png)
+
+**Register**
+
+![Tablet Register](home/static/images/tablet-768-register-wireframe.png)
+
+**Checkout**
+
+![Tablet Checkout](home/static/images/tablet-768-checkout-wireframe.png)
+
+</details>
+
+#### Desktop Wireframes (1440px)
+
+<details>
+<summary>View Desktop Wireframes</summary>
+
+**Home Page**
+
+![Desktop Home 1](home/static/images/desktop-1440-home1-wireframe.png)
+
+![Desktop Home 2](home/static/images/desktop-1440-home2-wireframe.png)
+
+**Shop All**
+
+![Desktop Shop All](home/static/images/desktop-1440-shop-all-wireframe.png)
+
+**Why Us**
+
+![Desktop Why Us](home/static/images/desktop-1440-why-us-wireframe.png)
+
+**My Account**
+
+![Desktop My Account](home/static/images/desktop-1440-my-account-wireframe.png)
+
+**Shopping Bag**
+
+![Desktop Shopping Bag](home/static/images/desktop-1440-shopping-bag-wireframe.png)
+
+**Login**
+
+![Desktop Login](home/static/images/desktop-1440-login-wireframe.png)
+
+**Register**
+
+![Desktop Register](home/static/images/desktop-1440-register-wireframe.png)
+
+**Checkout**
+
+![Desktop Checkout](home/static/images/desktop-1440-checkout-wireframe.png)
+
+</details>
+
+#### 404 Page Not Found
+
+<details>
+<summary>View 404 Wireframes</summary>
+
+**Mobile**
+
+![Mobile 404 Wireframe](home/static/images/mobile-404-wireframe.png)
+
+**Tablet**
+
+![Tablet 404 Wireframe](home/static/images/tablet-404-wireframe.png)
+
+**Desktop**
+
+![Desktop 404 Wireframe](home/static/images/desktop-404-wireframe.png)
+
+</details>
+
 
 ## Features
 
@@ -1408,6 +1566,12 @@ compliance.
 
 ### Lighthouse Testing
 
+Lighthouse testing was carried out using Google Chrome DevTools throughout the development of Case & Connect Wholesalers to assess the website's performance, accessibility, best practices and SEO.
+
+Testing was conducted on both mobile and desktop to evaluate the user experience across different screen sizes. Issues identified during testing were investigated and improvements were made where possible. Further testing was carried out to assess the effectiveness of these changes.
+
+The results are documented in the tables below, along with available screenshots as supporting evidence.
+
 #### Mobile Lighthouse Testing
 
 | Page | Performance | Accessibility | Best Practices | SEO |
@@ -1425,6 +1589,80 @@ compliance.
 | Sign Out | 98 | 100 | 100 | 91 |
 | Why Us | 98 | 98 | 100 | 91 |
 
+##### Mobile Lighthouse Evidence
+
+The following screenshots provide supporting evidence of Lighthouse testing carried out throughout development. Where improvements were made, available screenshots demonstrate the results before and after changes.
+
+<details>
+<summary>Home Page</summary>
+
+![Mobile Home Lighthouse](home/static/images/lighthouse-mobile-home.png)
+
+</details>
+
+<details>
+<summary>Home Page - Updated</summary>
+
+![Mobile Home Updated](home/static/images/mobile-updated-home-test.png)
+
+</details>
+
+<details>
+<summary>Products Page</summary>
+
+![Mobile Products Lighthouse](home/static/images/mobile-lighthouse-products.png)
+
+</details>
+
+<details>
+<summary>Why Us Page</summary>
+
+![Mobile Why Us Lighthouse](home/static/images/mobile-lighthouse-whyus.png)
+
+</details>
+
+<details>
+<summary>Shopping Bag</summary>
+
+![Mobile Shopping Bag](home/static/images/mobile-bag.png)
+
+</details>
+
+<details>
+<summary>Shopping Bag - Updated</summary>
+
+![Mobile Shopping Bag Updated](home/static/images/mobile-bag-updated.png)
+
+</details>
+
+<details>
+<summary>Login Page</summary>
+
+![Mobile Login](home/static/images/mobile-account-login.png)
+
+</details>
+
+<details>
+<summary>Registration Page</summary>
+
+![Mobile Registration](home/static/images/mobile-account-signup.png)
+
+</details>
+
+<details>
+<summary>My Account</summary>
+
+![Mobile My Account](home/static/images/mobile-myaccount.png)
+
+</details>
+
+<details>
+<summary>Sign Out Page</summary>
+
+![Mobile Sign Out](home/static/images/mobile-myaccount-logout.png)
+
+</details>
+
 #### Desktop Lighthouse Testing
 
 | Page | Performance | Accessibility | Best Practices | SEO |
@@ -1441,6 +1679,50 @@ compliance.
 | Registration | 100 | 100 | 100 | 100 |
 | Sign Out | 100 | 100 | 100 | 100 |
 | Why Us | 100 | 100 | 100 | 100 |
+
+##### Desktop Lighthouse Evidence
+
+<details>
+<summary>Login Page</summary>
+
+![Desktop Login](home/static/images/desktop-accounts-login.png)
+
+</details>
+
+<details>
+<summary>Login Page - Updated</summary>
+
+![Desktop Login Updated](home/static/images/desktop-accounts-login-updated.png)
+
+</details>
+
+<details>
+<summary>Sign Out Page</summary>
+
+![Desktop Sign Out](home/static/images/desktop-accounts-logout.png)
+
+</details>
+
+<details>
+<summary>My Account</summary>
+
+![Desktop My Account](home/static/images/desktop-myaccount.png)
+
+</details>
+
+<details>
+<summary>My Account - Updated</summary>
+
+![Desktop My Account Updated](home/static/images/desktop-myaccount-updated.png)
+
+</details>
+
+<details>
+<summary>Order Confirmation</summary>
+
+![Desktop Order Confirmation](home/static/images/desktop-success-payment.png)
+
+</details>
 
 #### Lighthouse Issues and Fixes
 
